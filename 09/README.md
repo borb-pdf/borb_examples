@@ -32,42 +32,25 @@ graph TD
 
 ## 9.1 Using `Slideshow`
 
-Use `Slideshow` for a PDF with one slide per page. This example draws a simple route with Pillow, then places it beside the slide text.
+Use `Slideshow` for a PDF with one slide per page. This example places a photograph from Unsplash beside the slide text.
 
 ```python
 # snippet_09_01.ipynb
-from pathlib import Path
-from tempfile import TemporaryDirectory
+from borb.pdf import Lipsum, Slideshow
 
-from PIL import Image, ImageDraw
-
-from borb.pdf import Slideshow
-
-with TemporaryDirectory() as directory:
-    image_path = Path(directory) / "route.png"
-    with Image.new("RGB", (480, 300), "#e8f4f8") as image:
-        draw = ImageDraw.Draw(image)
-        points = [(70, 224), (238, 100), (398, 188)]
-        draw.line(points, fill="#145b73", width=10)
-        for x, y in points:
-            draw.ellipse((x - 12, y - 12, x + 12, y + 12), fill="#145b73")
-        image.save(image_path)
-
-    (
-        Slideshow()
-        .append_image_and_text(
-            path_or_url=image_path,
-            text="The route connects three stops along the coast.",
-            title="A day by the sea",
-        )
-        .save("coastal-route.pdf")
+(
+    Slideshow()
+    .append_image_and_text(
+        text=Lipsum.generate_lorem_ipsum(500),
+        title=Lipsum.generate_lorem_ipsum(50),
+        path_or_url="https://images.unsplash.com/photo-1501438400798-b40ff50396c8",
     )
-
+).save("output.pdf")
 ```
 
 [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/borb-pdf/borb_examples/blob/master/09/ipynb/snippet_09_01.ipynb)
 
-![Landscape slide with a coastal route diagram and text](img/snippet_09_01.png)
+![Landscape slide with a photograph and sample text](img/snippet_09_01.png)
 
 For a chart instead of a picture, pass the values and the matching labels to `append_pie_chart_and_text()`.
 
@@ -169,19 +152,11 @@ from borb.pdf import A4Portrait
 
 ## 9.3 Using `A4PortraitResume`
 
-Set the contact details with the `set_…()` methods, then append one entry for each job, language, skill or award. This example uses fictional contact details and a generated placeholder image.
+Set the contact details with the `set_…()` methods, then append one entry for each job, language, skill or award. This example uses fictional contact details and a profile photograph from Unsplash.
 
 ```python
 # snippet_09_03.ipynb
-from pathlib import Path
-
-from PIL import Image, ImageDraw
-
 from borb.pdf import A4PortraitResume
-
-with Image.new("RGB", (160, 160), "#e8f4f8") as portrait:
-    ImageDraw.Draw(portrait).text((65, 73), "AJ", fill="#145b73")
-    portrait.save("alex-profile.png")
 
 (
     A4PortraitResume()
@@ -189,7 +164,7 @@ with Image.new("RGB", (160, 160), "#e8f4f8") as portrait:
     .set_about_me(
         "I'm a passionate problem solver and technology enthusiast. I enjoy tackling challenges, building innovative solutions, and playing strategy games in my spare time."
     )
-    .set_picture(Path("alex-profile.png"))
+    .set_picture("https://images.unsplash.com/photo-1499996860823-5214fcc65f8f")
     .append_honors_or_award("Employee of the Year - TechInnovate")
     .append_honors_or_award("Hackathon Winner - CodeFest 2023")
     .append_honors_or_award("Published in TechWorld Magazine")
@@ -227,7 +202,6 @@ with Image.new("RGB", (160, 160), "#e8f4f8") as portrait:
         tags=["java", "sql", "cloud computing"],
     )
 ).save("output.pdf")
-
 ```
 
 [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/borb-pdf/borb_examples/blob/master/09/ipynb/snippet_09_03.ipynb)
@@ -252,25 +226,20 @@ with Image.new("RGB", (160, 160), "#e8f4f8") as portrait:
 
 ## 9.4 Using `A4PortraitInvoice`
 
-Pass the invoice details, line items and totals to `A4PortraitInvoice`. The template lays them out; you still supply the amounts, taxes, discounts and final total. This example uses fixed dates and a generated logo.
+Pass the invoice details, line items and totals to `A4PortraitInvoice`. The template lays them out; you still supply the amounts, taxes, discounts and final total. This example uses fixed dates and the borb logo fetched from GitHub.
 
 ```python
 # snippet_09_04.ipynb
 from datetime import datetime
-from pathlib import Path
-
-from PIL import Image, ImageDraw
 
 from borb.pdf import A4PortraitInvoice
-
-with Image.new("RGB", (64, 64), "#145b73") as logo:
-    ImageDraw.Draw(logo).text((13, 27), "ACME", fill="white")
-    logo.save("invoice-logo.png")
 
 invoice = (
     A4PortraitInvoice()
     .set_invoice_nr("INV-2025-001")
-    .set_logo(Path("invoice-logo.png"))
+    .set_logo(
+        "https://raw.githubusercontent.com/borb-pdf/borb/master/logo/borb_square_64_64.png"
+    )
     .set_date(datetime(2025, 3, 1))
     .set_due_date(datetime(2025, 3, 31))
     .set_currency_abbreviation("USD")
@@ -287,7 +256,6 @@ invoice = (
 )
 
 invoice.save("invoice.pdf")
-
 ```
 
 [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/borb-pdf/borb_examples/blob/master/09/ipynb/snippet_09_04.ipynb)

@@ -388,14 +388,10 @@ PDF.write(what=d, where_to="output.pdf")
 
 ### 7.2.5 Displaying a list using `horizontal_picture_list`
 
-Use `horizontal_picture_list()` to pair each group with an image. The pictures, headings, and lists of details must be in the same order. This example uses Pillow to create two color tiles locally. Install it with `python -m pip install Pillow`.
+Use `horizontal_picture_list()` to pair each group with an image. The pictures, headings, and lists of details must be in the same order. The example fetches two fruit photographs from Unsplash. Install the `image` extra and make sure you have internet access.
 
 ```python
 # snippet_07_10.ipynb
-from pathlib import Path
-from tempfile import TemporaryDirectory
-
-from PIL import Image
 from borb.pdf import Document, Page, PageLayout, PDF, SingleColumnLayout, SmartArt
 
 # create a new Document
@@ -408,30 +404,24 @@ d.append_page(p)
 # use a PageLayout
 l: PageLayout = SingleColumnLayout(p)
 
-# Generate picture tiles without downloading files.
-with TemporaryDirectory() as folder:
-    pictures = []
-    for i, color in enumerate(("#AA1747", "#F5AB42")):
-        picture = Path(folder) / f"tile-{i}.png"
-        Image.new("RGB", (64, 64), color).save(picture)
-        pictures.append(picture)
-
-    # create and add a piece of SmartArt
-    l.append_layout_element(
-        SmartArt.horizontal_picture_list(
-            pictures=pictures,
-            level_1_items=["Cherries", "Papaya"],
-            level_2_items=[
-                ["Vitamin C", "Potassium"],
-                ["Vitamin C", "Vitamin A"],
-            ],
-            picture_size=(64, 64),
-        )
+# create and add a piece of SmartArt
+l.append_layout_element(
+    SmartArt.horizontal_picture_list(
+        pictures=[
+            "https://images.unsplash.com/photo-1559181567-c3190ca9959b",
+            "https://images.unsplash.com/photo-1517282009859-f000ec3b26fe",
+        ],
+        level_1_items=["Cherries", "Papaya"],
+        level_2_items=[
+            ["Vitamin C", "Potassium"],
+            ["Vitamin C", "Vitamin A"],
+        ],
+        picture_size=(64, 64),
     )
+)
 
-    # store the PDF
-    PDF.write(what=d, where_to="output.pdf")
-
+# store the PDF
+PDF.write(what=d, where_to="output.pdf")
 ```
 
 <a href="https://colab.research.google.com/github/borb-pdf/borb_examples/blob/master/07/ipynb/snippet_07_10.ipynb" target="_parent"><img src="https://colab.research.google.com/assets/colab-badge.svg" alt="Open in Colab"/></a>
@@ -563,14 +553,10 @@ PDF.write(what=d, where_to="output.pdf")
 
 ### 7.2.9 Displaying a list using `vertical_picture_list`
 
-Use `vertical_picture_list()` to stack groups with images and details. As with the horizontal version, the inputs are paired by index.
+Use `vertical_picture_list()` to stack groups with images and details. As with the horizontal version, the inputs are paired by index. The photographs are fetched from Unsplash.
 
 ```python
 # snippet_07_14.ipynb
-from pathlib import Path
-from tempfile import TemporaryDirectory
-
-from PIL import Image
 from borb.pdf import Document, Page, PageLayout, PDF, SingleColumnLayout, SmartArt
 
 # create a new Document
@@ -583,31 +569,26 @@ d.append_page(p)
 # use a PageLayout
 l: PageLayout = SingleColumnLayout(p)
 
-# Generate picture tiles without downloading files.
-with TemporaryDirectory() as folder:
-    pictures = []
-    for i, color in enumerate(("#AA1747", "#F5AB42", "#7B9C41")):
-        picture = Path(folder) / f"tile-{i}.png"
-        Image.new("RGB", (64, 64), color).save(picture)
-        pictures.append(picture)
-
-    # create and add a piece of SmartArt
-    l.append_layout_element(
-        SmartArt.vertical_picture_list(
-            pictures=pictures,
-            level_1_items=["Cherries", "Papaya", "Avocado"],
-            level_2_items=[
-                ["Vitamin C", "Potassium"],
-                ["Vitamin C", "Vitamin A"],
-                ["Potassium", "Healthy Fats", "Fiber"],
-            ],
-            picture_size=(64, 64),
-        )
+# create and add a piece of SmartArt
+l.append_layout_element(
+    SmartArt.vertical_picture_list(
+        pictures=[
+            "https://images.unsplash.com/photo-1559181567-c3190ca9959b",
+            "https://images.unsplash.com/photo-1517282009859-f000ec3b26fe",
+            "https://images.unsplash.com/photo-1523049673857-eb18f1d7b578",
+        ],
+        level_1_items=["Cherries", "Papaya", "Avocado"],
+        level_2_items=[
+            ["Vitamin C", "Potassium"],
+            ["Vitamin C", "Vitamin A"],
+            ["Potassium", "Healthy Fats", "Fiber"],
+        ],
+        picture_size=(64, 64),
     )
+)
 
-    # store the PDF
-    PDF.write(what=d, where_to="output.pdf")
-
+# store the PDF
+PDF.write(what=d, where_to="output.pdf")
 ```
 
 <a href="https://colab.research.google.com/github/borb-pdf/borb_examples/blob/master/07/ipynb/snippet_07_14.ipynb" target="_parent"><img src="https://colab.research.google.com/assets/colab-badge.svg" alt="Open in Colab"/></a>

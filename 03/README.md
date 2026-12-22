@@ -42,69 +42,107 @@ PDF.write(what=d, where_to="output.pdf")
 
 ### 3.1.2 Load an image from a local file
 
-Pass a `Path` when you already have an image on disk. This example creates its own sample file so it runs without a download.
+Pass a `pathlib.Path` when you have an image on disk. This example uses `requests` to download a photograph before adding it to the PDF. Install `requests` for the download step.
 
 ```python
 # snippet_03_02.ipynb
-from pathlib import Path
+from borb.pdf import Document, Image, Page, PageLayout, PDF, SingleColumnLayout
+import pathlib
+import requests
 
-from borb.pdf import Document, Image, Page, PDF, SingleColumnLayout
-from PIL import Image as PillowImage
+# Create an empty Document
+d: Document = Document()
 
-document = Document()
-page = Page()
-document.append_page(page)
-layout = SingleColumnLayout(page)
+# Create an empty Page
+p: Page = Page()
+d.append_page(p)
 
-image_path = Path("sample.png")
-PillowImage.new("RGB", (192, 128), "#3A78A1").save(image_path)
-layout.append_layout_element(Image(bytes_path_pil_image_or_url=image_path, size=(144, 96)))
+# Create a PageLayout
+l: PageLayout = SingleColumnLayout(p)
 
-PDF.write(what=document, where_to="output.pdf")
+# Download the Image
+response = requests.get(
+    "https://images.unsplash.com/photo-1525275963076-7a70249a9925",
+    timeout=30,
+)
+response.raise_for_status()
+pathlib.Path("image.jpg").write_bytes(response.content)
+
+# Add an Image
+l.append_layout_element(
+    Image(
+        bytes_path_pil_image_or_url=pathlib.Path("image.jpg"),
+        size=(100, 100),
+    )
+)
+
+# Write the PDF
+PDF.write(what=d, where_to="output.pdf")
 ```
 
 <a href="https://colab.research.google.com/github/borb-pdf/borb_examples/blob/master/03/ipynb/snippet_03_02.ipynb" target="_parent"><img src="https://colab.research.google.com/assets/colab-badge.svg" alt="Open in Colab"/></a>
 
-![A blue rectangle loaded into the PDF from a local PNG](img/snippet_03_02.png)
+![A photograph loaded into the PDF from a local JPEG](img/snippet_03_02.png)
 
 ### 3.1.3 Style an image
 
-You can also pass a Pillow image directly. Use padding to separate the image from its border and margins to separate it from neighboring content.
+Apply the same layout properties to an image as you would to text. This example centers a downloaded photograph and gives it a black border.
 
 ```python
 # snippet_03_03.ipynb
-from borb.pdf import Document, Image, Page, PDF, SingleColumnLayout, X11Color
-from PIL import Image as PillowImage
+from borb.pdf import (
+    Document,
+    Image,
+    LayoutElement,
+    Page,
+    PageLayout,
+    PDF,
+    SingleColumnLayout,
+    X11Color,
+)
+import pathlib
+import requests
 
-document = Document()
-page = Page()
-document.append_page(page)
-layout = SingleColumnLayout(page)
+# Create an empty Document
+d: Document = Document()
 
-picture = PillowImage.new("RGB", (192, 128), "#3A78A1")
-layout.append_layout_element(
+# Create an empty Page
+p: Page = Page()
+d.append_page(p)
+
+# Create a PageLayout
+l: PageLayout = SingleColumnLayout(p)
+
+# Download the Image
+response = requests.get(
+    "https://images.unsplash.com/photo-1525275963076-7a70249a9925",
+    timeout=30,
+)
+response.raise_for_status()
+pathlib.Path("image.jpg").write_bytes(response.content)
+
+# Add an Image with properties
+l.append_layout_element(
     Image(
-        bytes_path_pil_image_or_url=picture,
-        size=(144, 96),
-        border_color=X11Color.BLACK,
+        bytes_path_pil_image_or_url=pathlib.Path("image.jpg"),
+        size=(150, 150),
+        border_width_top=2,
+        border_width_right=2,
         border_width_bottom=2,
         border_width_left=2,
-        border_width_right=2,
-        border_width_top=2,
-        margin_bottom=12,
-        padding_bottom=4,
-        padding_left=4,
-        padding_right=4,
-        padding_top=4,
+        border_color=X11Color.BLACK,
+        horizontal_alignment=LayoutElement.HorizontalAlignment.MIDDLE,
+        vertical_alignment=LayoutElement.VerticalAlignment.MIDDLE,
     )
 )
 
-PDF.write(what=document, where_to="output.pdf")
+# Write the PDF
+PDF.write(what=d, where_to="output.pdf")
 ```
 
 <a href="https://colab.research.google.com/github/borb-pdf/borb_examples/blob/master/03/ipynb/snippet_03_03.ipynb" target="_parent"><img src="https://colab.research.google.com/assets/colab-badge.svg" alt="Open in Colab"/></a>
 
-![An in-memory image with padding and a black border](img/snippet_03_03.png)
+![A centered photograph with a black border](img/snippet_03_03.png)
 
 ## 3.2 Find a photo with `Unsplash`
 

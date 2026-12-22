@@ -26,12 +26,10 @@ PDF.write(what=doc, where_to="output.pdf")
 
 ![Empty A4 invoice page](img/snippet_10_01.png)
 
-Add the company logo as an `Image`. This example draws a placeholder so you can run it without downloading a file.
+Add the company logo as an `Image`. This example downloads the borb logo from GitHub.
 
 ```python
 # snippet_10_02.ipynb
-from PIL import Image as PillowImage, ImageDraw
-
 from borb.pdf import Document, Image, Page, PageLayout, PDF, SingleColumnLayout
 
 doc: Document = Document()
@@ -41,18 +39,15 @@ doc.append_page(page)
 
 layout: PageLayout = SingleColumnLayout(page)
 
-# Draw a placeholder company logo.
-logo = PillowImage.new("RGB", (64, 64), "#145b73")
-ImageDraw.Draw(logo).text((13, 27), "ACME", fill="white")
+# Add the company logo.
 layout.append_layout_element(
     Image(
-        logo,
+        "https://raw.githubusercontent.com/borb-pdf/borb/master/logo/borb_square_64_64.png",
         size=(64, 64),
     )
 )
 
 PDF.write(what=doc, where_to="output.pdf")
-
 ```
 
 [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/borb-pdf/borb_examples/blob/master/10/ipynb/snippet_10_02.ipynb)
@@ -69,8 +64,6 @@ A `FixedColumnWidthTable` is a great way to organize this information neatly:
 
 ```python
 # snippet_10_03.ipynb
-from PIL import Image as PillowImage, ImageDraw
-
 from borb.pdf import (
     Document,
     FixedColumnWidthTable,
@@ -89,12 +82,10 @@ doc.append_page(page)
 
 layout: PageLayout = SingleColumnLayout(page)
 
-# Draw a placeholder company logo.
-logo = PillowImage.new("RGB", (64, 64), "#145b73")
-ImageDraw.Draw(logo).text((13, 27), "ACME", fill="white")
+# Add the company logo.
 layout.append_layout_element(
     Image(
-        logo,
+        "https://raw.githubusercontent.com/borb-pdf/borb/master/logo/borb_square_64_64.png",
         size=(64, 64),
     )
 )
@@ -115,7 +106,6 @@ layout.append_layout_element(
 )
 
 PDF.write(what=doc, where_to="output.pdf")
-
 ```
 
 [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/borb-pdf/borb_examples/blob/master/10/ipynb/snippet_10_03.ipynb)
@@ -126,8 +116,6 @@ The next section contains details about the recipient and shipping information. 
 
 ```python
 # snippet_10_04.ipynb
-from PIL import Image as PillowImage, ImageDraw
-
 from borb.pdf import (
     Document,
     FixedColumnWidthTable,
@@ -146,12 +134,10 @@ doc.append_page(page)
 
 layout: PageLayout = SingleColumnLayout(page)
 
-# Draw a placeholder company logo.
-logo = PillowImage.new("RGB", (64, 64), "#145b73")
-ImageDraw.Draw(logo).text((13, 27), "ACME", fill="white")
+# Add the company logo.
 layout.append_layout_element(
     Image(
-        logo,
+        "https://raw.githubusercontent.com/borb-pdf/borb/master/logo/borb_square_64_64.png",
         size=(64, 64),
     )
 )
@@ -187,7 +173,6 @@ layout.append_layout_element(
 )
 
 PDF.write(what=doc, where_to="output.pdf")
-
 ```
 
 [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/borb-pdf/borb_examples/blob/master/10/ipynb/snippet_10_04.ipynb)
@@ -199,8 +184,6 @@ Again we're going to use a `FixedColumnWidthTable`:
 
 ```python
 # snippet_10_05.ipynb
-from PIL import Image as PillowImage, ImageDraw
-
 from borb.pdf import (
     Document,
     FixedColumnWidthTable,
@@ -219,12 +202,10 @@ doc.append_page(page)
 
 layout: PageLayout = SingleColumnLayout(page)
 
-# Draw a placeholder company logo.
-logo = PillowImage.new("RGB", (64, 64), "#145b73")
-ImageDraw.Draw(logo).text((13, 27), "ACME", fill="white")
+# Add the company logo.
 layout.append_layout_element(
     Image(
-        logo,
+        "https://raw.githubusercontent.com/borb-pdf/borb/master/logo/borb_square_64_64.png",
         size=(64, 64),
     )
 )
@@ -279,7 +260,6 @@ layout.append_layout_element(
 )
 
 PDF.write(what=doc, where_to="output.pdf")
-
 ```
 
 [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/borb-pdf/borb_examples/blob/master/10/ipynb/snippet_10_05.ipynb)
@@ -290,8 +270,6 @@ Finally, we want to add the terms and conditions at the bottom of the invoice.
 
 ```python
 # snippet_10_06.ipynb
-from PIL import Image as PillowImage, ImageDraw
-
 from borb.pdf import (
     Document,
     FixedColumnWidthTable,
@@ -311,12 +289,10 @@ doc.append_page(page)
 
 layout: PageLayout = SingleColumnLayout(page)
 
-# Draw a placeholder company logo.
-logo = PillowImage.new("RGB", (64, 64), "#145b73")
-ImageDraw.Draw(logo).text((13, 27), "ACME", fill="white")
+# Add the company logo.
 layout.append_layout_element(
     Image(
-        logo,
+        "https://raw.githubusercontent.com/borb-pdf/borb/master/logo/borb_square_64_64.png",
         size=(64, 64),
     )
 )
@@ -380,7 +356,6 @@ layout.append_layout_element(
 )
 
 PDF.write(what=doc, where_to="output.pdf")
-
 ```
 
 [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/borb-pdf/borb_examples/blob/master/10/ipynb/snippet_10_06.ipynb)
@@ -392,8 +367,6 @@ That should really tie everything together:
 
 ```python
 # snippet_10_07.ipynb
-from PIL import Image as PillowImage, ImageDraw
-
 from borb.pdf import (
     Document,
     FixedColumnWidthTable,
@@ -416,12 +389,10 @@ doc.append_page(page)
 
 layout: PageLayout = SingleColumnLayout(page)
 
-# Draw a placeholder company logo.
-logo = PillowImage.new("RGB", (64, 64), "#145b73")
-ImageDraw.Draw(logo).text((13, 27), "ACME", fill="white")
+# Add the company logo.
 layout.append_layout_element(
     Image(
-        logo,
+        "https://raw.githubusercontent.com/borb-pdf/borb/master/logo/borb_square_64_64.png",
         size=(64, 64),
     )
 )
@@ -571,7 +542,6 @@ layout.append_layout_element(
 )
 
 PDF.write(what=doc, where_to="output.pdf")
-
 ```
 
 [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/borb-pdf/borb_examples/blob/master/10/ipynb/snippet_10_07.ipynb)

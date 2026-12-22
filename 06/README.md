@@ -472,53 +472,55 @@ PDF.write(what=d, where_to="output.pdf")
 
 ### 6.2.6 Adding other content
 
-A cell can hold other layout elements, not just text. This example makes a small palette table with locally generated color swatches and text labels. Install Pillow first: `python -m pip install Pillow`.
+A cell can hold an image as well as text. This example uses a three-column table to display paintings from WikiArt alongside their titles and artists. Install the `image` extra and make sure you have internet access.
 
 ```python
 # snippet_06_10.ipynb
-from PIL import Image as PillowImage
 from borb.pdf import (
     Document,
     FlexibleColumnWidthTable,
     Image,
     Page,
+    PageLayout,
     Paragraph,
     PDF,
     SingleColumnLayout,
-    Standard14Fonts,
+    Standard14Fonts
 )
 
-document = Document()
-page = Page()
-document.append_page(page)
-layout = SingleColumnLayout(page)
+# Create an empty Document
+d: Document = Document()
 
-table = FlexibleColumnWidthTable(number_of_columns=3, number_of_rows=3)
-for heading in ("Swatch", "Name", "Use"):
-    table.append_layout_element(
-        Paragraph(heading, font=Standard14Fonts.get("Helvetica-Bold"))
-    )
+# Create an empty Page
+p: Page = Page()
+d.append_page(p)
 
-for color, label, purpose in (
-    ("#29516B", "Deep blue", "Headings"),
-    ("#EAC55B", "Golden yellow", "Highlights"),
-):
-    swatch = PillowImage.new("RGB", (72, 36), color)
-    table.append_layout_element(Image(swatch, size=(72, 36)))
-    table.append_layout_element(Paragraph(label))
-    table.append_layout_element(Paragraph(purpose))
+# Create a PageLayout
+l: PageLayout = SingleColumnLayout(p)
 
-table.set_padding_on_all_cells(
-    padding_bottom=4, padding_left=4, padding_right=4, padding_top=4
-).no_external_borders()
-layout.append_layout_element(table)
-PDF.write(what=document, where_to="output.pdf")
+# Add a FlexibleColumnWidthTable
+l.append_layout_element(
+    FlexibleColumnWidthTable(number_of_columns=3, number_of_rows=3)
+    .append_layout_element(Paragraph("Painting", font=Standard14Fonts.get("Helvetica-Bold")))
+    .append_layout_element(Paragraph("Title", font=Standard14Fonts.get("Helvetica-Bold")))
+    .append_layout_element(Paragraph("Artist", font=Standard14Fonts.get("Helvetica-Bold")))
+    .append_layout_element(Image('https://uploads2.wikiart.org/images/katsushika-hokusai/hydrangea-and-swallow.jpg!Large.jpg', size=(200, 200)))
+    .append_layout_element(Paragraph("Hydrangea and Swallow"))
+    .append_layout_element(Paragraph("Katsushika Hokusai"))
+    .append_layout_element(Image('https://uploads4.wikiart.org/images/shotei-takahashi/peony-and-paddy-birds-1926.jpg', size=(200, 200)))
+    .append_layout_element(Paragraph("Peony and Paddy Birds"))
+    .append_layout_element(Paragraph("Shotei Takahashi"))
+    .set_padding_on_all_cells(padding_bottom=4, padding_left=4, padding_right=4, padding_top=4)
+    .no_external_borders()
+)
 
+# Write the PDF
+PDF.write(what=d, where_to="output.pdf")
 ```
 
 <a href="https://colab.research.google.com/github/borb-pdf/borb_examples/blob/master/06/ipynb/snippet_06_10.ipynb" target="_parent"><img src="https://colab.research.google.com/assets/colab-badge.svg" alt="Open in Colab"/></a>
 
-![Three-column table with color swatches, names, and descriptions](img/snippet_06_10.png)
+![Three-column table with paintings, titles, and artists](img/snippet_06_10.png)
 
 ---
 
