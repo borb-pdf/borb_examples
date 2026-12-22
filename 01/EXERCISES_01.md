@@ -17,7 +17,7 @@ Which of the following classes is used to create a new page in a borb PDF docume
 - [ ] `Paragraph`
 - [ ] `SingleColumnLayout`
 
-The `Page` class is used to create a new page in a borb PDF document. 
+The `Page` class is used to create a new page in a borb PDF document.
 `Document` is the container for the pages, while `Paragraph` and `SingleColumnLayout` are used for content and layout, respectively.
 
 </details>
@@ -43,7 +43,7 @@ The `SingleColumnLayout` class is used to define how the content is laid out on 
 </details>
 
 ## Exercise 3
-Write a code snippet to create a PDF document with the string `Hello World!` in it
+Write a code snippet to create a PDF document containing `Hello World!`.
 
 <details>
 <summary>Click here to view the solution</summary>
@@ -52,7 +52,7 @@ Write a code snippet to create a PDF document with the string `Hello World!` in 
 from borb.pdf import Document
 from borb.pdf import Page
 from borb.pdf import PageLayout, SingleColumnLayout
-from borb.pdf import Paragraph
+from borb.pdf import Paragraph, PDF
 
 doc: Document = Document()
 
@@ -63,7 +63,7 @@ layout: PageLayout = SingleColumnLayout(page)
 
 layout.append_layout_element(Paragraph('Hello World!'))
 
-PDF.save(what=d, where_to='output.pdf')
+PDF.write(what=doc, where_to='output.pdf')
 ```
 </details>
 
@@ -72,43 +72,43 @@ PDF.save(what=d, where_to='output.pdf')
 What is the correct function to save a PDF document in borb?
 
 - [ ] `Document.save()`
-- [ ] `PDF.save()`
+- [ ] `PDF.write()`
 - [ ] `Page.save()`
 - [ ] `Layout.save()`
-       
-<details> 
-<summary>Click here to view the explanation</summary> 
+
+<details>
+<summary>Click here to view the explanation</summary>
 
 - [ ] `Document.save()`
-- [x] `PDF.save()`
+- [x] `PDF.write()`
 - [ ] `Page.save()`
 - [ ] `Layout.save()`
-  
-The `PDF.save()` function is used to save a borb `Document` object to a file. Other options are not valid for saving.   
+
+The `PDF.write()` function is used to save a borb `Document` object to a file. Other options are not valid for saving.
 </details>
 
 ## Exercise 5
 
 Modify the code snippet from Chapter 1 to create a PDF with two pages, each containing the text "Hello World!"
 
-<details> 
-<summary>Click here to view the explanation</summary> 
+<details>
+<summary>Click here to view the explanation</summary>
 
 ```python
 from borb.pdf import Document
 from borb.pdf import Page
 from borb.pdf import PageLayout, SingleColumnLayout
-from borb.pdf import Paragraph
+from borb.pdf import Paragraph, PDF
 
 doc: Document = Document()
 
 for _ in range(0, 2):
-       page: Page = Page()
-       doc.append_page(page)
+    page: Page = Page()
+    doc.append_page(page)
 
-       layout: PageLayout = SingleColumnLayout(page)
-       layout.append_layout_element(Paragraph('Hello World!'))
+    layout: PageLayout = SingleColumnLayout(page)
+    layout.append_layout_element(Paragraph('Hello World!'))
 
-PDF.save(what=d, where_to='output.pdf')
+PDF.write(what=doc, where_to='output.pdf')
 ```
 </details>

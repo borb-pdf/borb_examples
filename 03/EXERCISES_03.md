@@ -64,9 +64,9 @@ The `mirror_horizontally` method is used to mirror a shape along the horizontal 
 
 ## Exercise 4
 ### Multiple Choice:
-Which class in borb is used to add a high-quality image from a URL using an API key?
+Which class searches for a photo using the Unsplash API?
 
-- [ ] `DallE`
+- [ ] `Image`
 - [ ] `Unsplash`
 - [ ] `Screenshot`
 - [ ] `Emoji`
@@ -74,12 +74,12 @@ Which class in borb is used to add a high-quality image from a URL using an API 
 <details>
 <summary>Click here to view the solution</summary>
 
-- [ ] `DallE`
+- [ ] `Image`
 - [x] `Unsplash`
 - [ ] `Screenshot`
 - [ ] `Emoji`
 
-The `Unsplash` class is used to add a high-quality image from a URL using an API key in borb.
+`Unsplash` searches for a photo using the API key in your environment. Passing a known URL to `Image` does not use this API.
 
 </details>
 
@@ -100,13 +100,13 @@ You are tasked with adding a barcode to a PDF document that represents an ISBN-1
 - [ ] `barcode_data="978.3.16.148410.0"`
 - [ ] `barcode_data="9.783.161.484.100"`
 
-The correct format for the `barcode_data` to represent an ISBN-13 is a 13-digit number without hyphens, such as `"9781234567890"`.
+The correct format for the `barcode_data` to represent an ISBN-13 is a 13-digit number without hyphens, such as `"9783161484100"`.
 </details>
 
 ## Exercise 6
 ### Multiple Choice:
-You need to generate a custom image for a PDF document based on a textual description provided by a client. Which class in borb would you use?
-- [ ] `DallE`
+Another tool generated an illustration and gave you its PNG bytes. Which class adds those bytes to a PDF?
+- [ ] `Image`
 - [ ] `Unsplash`
 - [ ] `Screenshot`
 - [ ] `Barcode`
@@ -114,12 +114,12 @@ You need to generate a custom image for a PDF document based on a textual descri
 <details>
 <summary>Click here to view the solution</summary>
 
-- [x] `DallE`
+- [x] `Image`
 - [ ] `Unsplash`
 - [ ] `Screenshot`
 - [ ] `Barcode`
 
-The `DallE` class is used to generate a custom image based on a textual description.
+`Image` accepts existing PNG or JPEG bytes. The other tool is responsible for generating them.
 
 </details>
 

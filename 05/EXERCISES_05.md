@@ -6,7 +6,7 @@ Which `borb` class is used to create a simple text input field for single-line t
 
 - [ ] `TextArea`
 - [ ] `DropDownList`
-- [ ] `TextField`
+- [ ] `TextBox`
 - [ ] `Button`
 
 <details>
@@ -14,17 +14,17 @@ Which `borb` class is used to create a simple text input field for single-line t
 
 - [ ] `TextArea`
 - [ ] `DropDownList`
-- [x] `TextField`
+- [x] `TextBox`
 - [ ] `Button`
 
-The `TextField` class is used to create a simple input field for capturing single-line text.
+The `TextBox` class is used to create a simple input field for capturing single-line text.
 </details>
 
 ### Exercise 2
 **Multiple Choice:**  
 Which `borb` form element is designed for multi-line text input?
 
-- [ ] `TextField`
+- [ ] `TextBox`
 - [ ] `RadioButton`
 - [ ] `TextArea`
 - [ ] `Button`
@@ -32,7 +32,7 @@ Which `borb` form element is designed for multi-line text input?
 <details>
 <summary>Click here to view the solution</summary>
 
-- [ ] `TextField`
+- [ ] `TextBox`
 - [ ] `RadioButton`
 - [x] `TextArea`
 - [ ] `Button`
@@ -44,7 +44,7 @@ The `TextArea` class is used for multi-line text input, ideal for comments or de
 **Multiple Choice:**  
 Which `borb` form component allows users to select from a list of predefined options in a dropdown format?
 
-- [ ] `TextField`
+- [ ] `TextBox`
 - [ ] `DropDownList`
 - [ ] `RadioButton`
 - [ ] `CheckBox`
@@ -52,7 +52,7 @@ Which `borb` form component allows users to select from a list of predefined opt
 <details>
 <summary>Click here to view the solution</summary>
 
-- [ ] `TextField`
+- [ ] `TextBox`
 - [x] `DropDownList`
 - [ ] `RadioButton`
 - [ ] `CheckBox`
@@ -82,12 +82,12 @@ The `CountryDropDownList` class is a specialized dropdown designed for selecting
 
 ### Exercise 5
 **True/False:**  
-The `Button` class in `borb` is used to trigger actions like submitting a form or executing a script.
+A plain `Button` submits the PDF form as soon as the reader clicks it.
 
 <details>
 <summary>Click here to view the solution</summary>
 
-True. The `Button` class is used for triggering actions in a PDF form, such as submitting data or executing scripts.
+False. A plain `Button` supplies the control; you need to attach an action to do anything on click.
 </details>
 
 ### Exercise 6

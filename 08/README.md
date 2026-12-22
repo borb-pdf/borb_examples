@@ -1,25 +1,12 @@
 # 8. Advanced `PageLayout`
 
-![enter image description here](img/undraw_grid_design.png)
+![](img/undraw_grid_design.png)
 
-In this section, you'll delve into the finer details of using `PageLayout` and examine some alternatives to `SingleColumnLayout`, which we covered in the previous section. Understanding these layouts will provide greater flexibility in structuring your content effectively.  
+Use a page layout to flow content across pages or columns. Paint an element directly if it needs to sit at a specific point on the page.
 
-We will introduce `MultiColumnLayout`, a powerful tool for organizing content into multiple columns, allowing for more dynamic and visually appealing page structures. This approach helps in creating well-balanced designs that improve readability and user experience.  
+## 8.1 Using `SingleColumnLayout`
 
-Additionally, we will explore how to position a `LayoutElement` at an exact location by specifying coordinates. This precise placement technique enables greater control over layout customization, ensuring elements appear exactly where needed within the design.  
-
-# 8.1 Using `SingleColumnLayout`
-
-`PageLayout` serves as the generic superclass for all systems that manage content placement on a `Page`. Each implementation follows its own design philosophy and handling preferences, offering different ways to structure and organize content.  
-
-For example, `SingleColumnLayout` operates with a straightforward approach:  
-- It places content on a `Page` while respecting the margins on all sides—top, bottom, left, and right.  
-- It ensures that `Paragraph`, `Table`, or other contiguous `LayoutElement` objects remain unbroken across pages.  
-- When the current `Page` runs out of space, it automatically creates a new `Page` in the `Document` to accommodate additional content.  
-
-Among `PageLayout` options, `SingleColumnLayout` closely resembles the intuitive document flow seen in applications like Microsoft Word, making it a familiar and predictable choice for structuring content.  
-
-Let's look at an example of a `Page` overflowing with content:
+`SingleColumnLayout` places each element below the previous one, inside the page margins. If an element doesn't fit in the remaining space, the layout tries the next page. Start with a page that already belongs to a document so the layout has somewhere to add pages.
 
 ```python
 # snippet_08_01.ipynb
@@ -44,11 +31,11 @@ PDF.write(what=d, where_to="output.pdf")
 
 ```
 
-<a href="https://colab.research.google.com/github/jorisschellekens/borb-examples/blob/master/08/ipynb/snippet_08_01.ipynb" target="_parent"><img src="https://colab.research.google.com/assets/colab-badge.svg" alt="Open In Colab"/></a>
-        
-![enter image description here](img/snippet_08_01.png)
+<a href="https://colab.research.google.com/github/borb-pdf/borb_examples/blob/master/08/ipynb/snippet_08_01.ipynb" target="_parent"><img src="https://colab.research.google.com/assets/colab-badge.svg" alt="Open in Colab"/></a>
 
-You can also force `SingleColumnLayout` to go to the next `Page` by using the `next_page` method:
+![Text flowing from one page to the next](img/snippet_08_01.png)
+
+Call `next_page()` to start a new page before the current one is full.
 
 ```python
 # snippet_08_02.ipynb
@@ -78,14 +65,13 @@ for _ in range(0, 2):
 # Write the PDF
 PDF.write(what=d, where_to="output.pdf")
 
-
 ```
 
-<a href="https://colab.research.google.com/github/jorisschellekens/borb-examples/blob/master/08/ipynb/snippet_08_02.ipynb" target="_parent"><img src="https://colab.research.google.com/assets/colab-badge.svg" alt="Open In Colab"/></a>
+<a href="https://colab.research.google.com/github/borb-pdf/borb_examples/blob/master/08/ipynb/snippet_08_02.ipynb" target="_parent"><img src="https://colab.research.google.com/assets/colab-badge.svg" alt="Open in Colab"/></a>
 
-![enter image description here](img/snippet_08_02.png)
+![Paragraphs separated by an explicit page break](img/snippet_08_02.png)
 
-The `horizontal_alignment` of a `LayoutElement` is calculated with respect to the available space. Margins (left and right) are not considered available. So pushing a `LayoutElement` to the right or left will of course respect the margins `PageLayout` set on the `Page`.
+`horizontal_alignment` uses the width inside the page margins. In this example, `RIGHT` aligns the paragraph with the right edge of that area.
 
 ```python
 # snippet_08_03.ipynb
@@ -109,12 +95,11 @@ PDF.write(what=d, where_to="output.pdf")
 
 ```
 
-<a href="https://colab.research.google.com/github/jorisschellekens/borb-examples/blob/master/08/ipynb/snippet_08_03.ipynb" target="_parent"><img src="https://colab.research.google.com/assets/colab-badge.svg" alt="Open In Colab"/></a>
+<a href="https://colab.research.google.com/github/borb-pdf/borb_examples/blob/master/08/ipynb/snippet_08_03.ipynb" target="_parent"><img src="https://colab.research.google.com/assets/colab-badge.svg" alt="Open in Colab"/></a>
 
-![enter image description here](img/snippet_08_03.png)
+![Paragraph aligned against the right margin](img/snippet_08_03.png)
 
-Similarly, the `vertical_alignment` of a `LayoutElement` is always calculated with respect to the available space. If only half the `Page` is available, `VerticalAlignment.MIDDLE` implies 'the middle of the bottom half'.
-Let's look at that in action:
+`vertical_alignment` uses the space that remains when the element is placed. For example, `MIDDLE` does not mean the middle of the whole page once earlier elements occupy the top.
 
 ```python
 # snippet_08_04.ipynb
@@ -139,17 +124,13 @@ PDF.write(what=d, where_to="output.pdf")
 
 ```
 
-<a href="https://colab.research.google.com/github/jorisschellekens/borb-examples/blob/master/08/ipynb/snippet_08_04.ipynb" target="_parent"><img src="https://colab.research.google.com/assets/colab-badge.svg" alt="Open In Colab"/></a>
+<a href="https://colab.research.google.com/github/borb-pdf/borb_examples/blob/master/08/ipynb/snippet_08_04.ipynb" target="_parent"><img src="https://colab.research.google.com/assets/colab-badge.svg" alt="Open in Colab"/></a>
 
-![enter image description here](img/snippet_08_04.png)
+![Paragraphs centered in their remaining vertical space](img/snippet_08_04.png)
 
-# 8.2 Using `MultiColumnLayout`
+## 8.2 Using `MultiColumnLayout`
 
-`MultiColumnLayout` functions similarly to `SingleColumnLayout`, but instead of immediately creating a new `Page` when space runs out, it flows content into the next available column. This allows for a more compact and efficient use of space, especially in layouts that require multiple columns.  
-
-Only when all columns on a `Page` have been filled does the layout create a new `Page` in the `Document`. This approach is particularly useful for newspaper-style layouts, reports, or any document that benefits from multi-column formatting.  
-
-Let's see how overflow behaves here:
+`MultiColumnLayout` fills the current column first, then moves to the next one. It adds a page only after the last column runs out of space.
 
 ```python
 # snippet_08_05.ipynb
@@ -174,11 +155,11 @@ PDF.write(what=d, where_to="output.pdf")
 
 ```
 
-<a href="https://colab.research.google.com/github/jorisschellekens/borb-examples/blob/master/08/ipynb/snippet_08_05.ipynb" target="_parent"><img src="https://colab.research.google.com/assets/colab-badge.svg" alt="Open In Colab"/></a>
+<a href="https://colab.research.google.com/github/borb-pdf/borb_examples/blob/master/08/ipynb/snippet_08_05.ipynb" target="_parent"><img src="https://colab.research.google.com/assets/colab-badge.svg" alt="Open in Colab"/></a>
 
-![enter image description here](img/snippet_08_05.png)
+![Text flowing between columns](img/snippet_08_05.png)
 
-Similar to `SingleColumnLayout` you can force the content to go to the next column prematurely:
+Call `next_column()` to start the next column early.
 
 ```python
 # snippet_08_06.ipynb
@@ -210,11 +191,11 @@ PDF.write(what=d, where_to="output.pdf")
 
 ```
 
-<a href="https://colab.research.google.com/github/jorisschellekens/borb-examples/blob/master/08/ipynb/snippet_08_06.ipynb" target="_parent"><img src="https://colab.research.google.com/assets/colab-badge.svg" alt="Open In Colab"/></a>
+<a href="https://colab.research.google.com/github/borb-pdf/borb_examples/blob/master/08/ipynb/snippet_08_06.ipynb" target="_parent"><img src="https://colab.research.google.com/assets/colab-badge.svg" alt="Open in Colab"/></a>
 
-![enter image description here](img/snippet_08_06.png)
+![Text moved into the next column](img/snippet_08_06.png)
 
-or even the next `Page` altogether
+Call `next_page()` to skip the remaining columns.
 
 ```python
 # snippet_08_07.ipynb
@@ -246,18 +227,17 @@ PDF.write(what=d, where_to="output.pdf")
 
 ```
 
-<a href="https://colab.research.google.com/github/jorisschellekens/borb-examples/blob/master/08/ipynb/snippet_08_07.ipynb" target="_parent"><img src="https://colab.research.google.com/assets/colab-badge.svg" alt="Open In Colab"/></a>
+<a href="https://colab.research.google.com/github/borb-pdf/borb_examples/blob/master/08/ipynb/snippet_08_07.ipynb" target="_parent"><img src="https://colab.research.google.com/assets/colab-badge.svg" alt="Open in Colab"/></a>
 
-![enter image description here](img/snippet_08_07.png)
+![Text moved onto the next page](img/snippet_08_07.png)
 
-# 8.3 Placing `LayoutElement` objects manually
+## 8.3 Placing `LayoutElement` objects manually
 
-If you really want full control over the placement of a `LayoutElement` you can also opt to place it manually.
-This can be achieved by calling the `paint` method yourself:
+Call `paint()` with an `(x, y, width, height)` rectangle in PDF points. The `x` and `y` coordinates mark the rectangle's lower-left corner. In this example, each edge is inset by one tenth of the page dimension.
 
 ```python
 # snippet_08_08.ipynb
-from borb.pdf import Document, Page, PageLayout, Paragraph, PDF, SingleColumnLayout
+from borb.pdf import Document, Page, Paragraph, PDF
 
 # Create a new Document
 d: Document = Document()
@@ -275,8 +255,8 @@ h: int = p.get_size()[1] - 2 * (p.get_size()[1] // 10)
 # Add a Paragraph
 Paragraph(
   "Lorem ipsum dolor sit amet, consectetur adipiscing elit, "
-  "sed do eiusmod tempor incididunt ut labore et dolore magna aliqua."
-  "Ut enim"
+  "sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. "
+  "Ut enim "
   "ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. "
   "Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. "
   "Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum."
@@ -290,14 +270,13 @@ PDF.write(what=d, where_to="output.pdf")
 
 ```
 
-<a href="https://colab.research.google.com/github/jorisschellekens/borb-examples/blob/master/08/ipynb/snippet_08_08.ipynb" target="_parent"><img src="https://colab.research.google.com/assets/colab-badge.svg" alt="Open In Colab"/></a>
+<a href="https://colab.research.google.com/github/borb-pdf/borb_examples/blob/master/08/ipynb/snippet_08_08.ipynb" target="_parent"><img src="https://colab.research.google.com/assets/colab-badge.svg" alt="Open in Colab"/></a>
 
-![enter image description here](img/snippet_08_08.png)
+![Paragraph painted inside an explicit rectangle](img/snippet_08_08.png)
 
-Keep in mind this method is incompatible with using a `PageLayout`, since the `PageLayout` can only manage the spatial relationships of the content it placed on the `Page`.
-If you add a `LayoutElement` manually, the `PageLayout` does not know that this `LayoutElement` exists.
+You can use direct painting and a page layout on the same page, but the layout doesn't reserve space for elements you paint directly. Keep the two areas separate if the elements must not overlap.
 
-## 8.4 Section Recap
+## 8.4 Recap
 
 - **Understanding `PageLayout`**:
   - `PageLayout` is the superclass for managing content placement on a `Page`.
@@ -317,5 +296,5 @@ If you add a `LayoutElement` manually, the `PageLayout` does not know that this 
 
 - **Manually Placing `LayoutElement`**:
   - Provides full control over the exact position of elements using `paint()`.
-  - Incompatible with `PageLayout`, as manually placed elements are not managed by it.
+  - A page layout does not reserve space for manually placed elements.
 

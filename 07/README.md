@@ -1,20 +1,16 @@
 # 7. Using `SmartArt`
 
-![enter image description here](img/undraw_mind_map.png)
+![](img/undraw_mind_map.png)
 
-`SmartArt` is a utility class in `borb` that offers a convenient way to build diagrams for a process, a stylized list of items, a pros/cons breakdown and so on.
-It uses all of the classes you've already seen (`List`, `Table`, `Shape` objects from `LineArt`, `Paragraph`, `Image`, etc).
-It allows some degree of configuration to ensure the produced `LayoutElement` matches your document look-and-feel.
+Use `SmartArt` to build a flow diagram or a structured list from text and images. Each builder returns a layout element you can add to `SingleColumnLayout` just like a paragraph or table.
 
-Let's look at some examples:
+## 7.1 Displaying a process
 
-## 7.1 Displaying a process 
+Use a process diagram when the steps have a specific order. Choose a left-to-right, top-to-bottom, or wrapping layout based on the space you have.
 
 ### 7.1.1 Displaying a process using `bending_process`
 
-This code snippet demonstrates how to create a SmartArt-like process diagram in a PDF using the borb library. The resulting diagram visually represents a sequence of connected elements, showing their relationships through directional arrows.
-
-This type of visualization is useful for illustrating workflows, hierarchies, or dependencies in a structured manner. The generated output ensures clarity by organizing elements logically, making it easier to interpret the flow of information at a glance.
+Use `bending_process()` when a long sequence needs more than one row. Follow the arrows through the turn to read the steps in order.
 
 ```python
 # snippet_07_01.ipynb
@@ -50,17 +46,11 @@ PDF.write(what=d, where_to="output.pdf")
 
 ```
 
-<a href="https://colab.research.google.com/github/jorisschellekens/borb-examples/blob/master/07/ipynb/snippet_07_01.ipynb" target="_parent"><img src="https://colab.research.google.com/assets/colab-badge.svg" alt="Open In Colab\"></a>
+<a href="https://colab.research.google.com/github/borb-pdf/borb_examples/blob/master/07/ipynb/snippet_07_01.ipynb" target="_parent"><img src="https://colab.research.google.com/assets/colab-badge.svg" alt="Open in Colab"/></a>
 
-![enter image description here](img/snippet_07_01.png)
+![Connected steps that wrap onto another row](img/snippet_07_01.png)
 
-You can of course change various properties of the `LayoutElement` produced by `SmartArt`.
-
-- `background_color`
-- `level_1_font_color`
-- `level_1_font_size`
-
-Let's look at a practical example:
+Set `background_color`, `level_1_font_color`, and `level_1_font_size` to match the diagram to the rest of the document.
 
 ```python
 # snippet_07_02.ipynb
@@ -106,15 +96,13 @@ PDF.write(what=d, where_to="output.pdf")
 
 ```
 
-<a href="https://colab.research.google.com/github/jorisschellekens/borb-examples/blob/master/07/ipynb/snippet_07_02.ipynb" target="_parent"><img src="https://colab.research.google.com/assets/colab-badge.svg" alt="Open In Colab\"></a>
+<a href="https://colab.research.google.com/github/borb-pdf/borb_examples/blob/master/07/ipynb/snippet_07_02.ipynb" target="_parent"><img src="https://colab.research.google.com/assets/colab-badge.svg" alt="Open in Colab"/></a>
 
-![enter image description here](img/snippet_07_02.png)
+![A bending process with customized colors](img/snippet_07_02.png)
 
 ### 7.1.2 Displaying a process using `horizontal_process`
 
-This example demonstrates how to generate a horizontally structured process diagram in a PDF using the borb library. The resulting visualization arranges elements in a linear sequence from left to right, with arrows indicating progression from one step to the next.
-
-This layout is particularly useful for representing straightforward workflows, timelines, or step-by-step instructions, ensuring clarity by presenting information in a clear, left-to-right flow.
+Use `horizontal_process()` for a short left-to-right sequence. Each arrow connects one step to the next.
 
 ```python
 # snippet_07_03.ipynb
@@ -146,15 +134,13 @@ PDF.write(what=d, where_to="output.pdf")
 
 ```
 
-<a href="https://colab.research.google.com/github/jorisschellekens/borb-examples/blob/master/07/ipynb/snippet_07_03.ipynb" target="_parent"><img src="https://colab.research.google.com/assets/colab-badge.svg" alt="Open In Colab\"></a>
+<a href="https://colab.research.google.com/github/borb-pdf/borb_examples/blob/master/07/ipynb/snippet_07_03.ipynb" target="_parent"><img src="https://colab.research.google.com/assets/colab-badge.svg" alt="Open in Colab"/></a>
 
-![enter image description here](img/snippet_07_03.png)
+![Process steps arranged left to right](img/snippet_07_03.png)
 
 ### 7.1.3 Displaying a process using `horizontal_pie_process`
 
-This example demonstrates how to create a horizontal pie process diagram in a PDF using the borb library. The resulting visualization consists of multiple labeled sections, each featuring a circular icon that progressively fills to indicate the step's position in the sequence.
-
-This type of diagram is useful for illustrating step-by-step progressions, where the filling of the pie visually reinforces the advancement through stages. It provides a clear and structured way to represent processes while maintaining an intuitive and easy-to-follow format.
+Use `horizontal_pie_process()` when you want to show progress visually. Each circular marker fills a little more than the previous one.
 
 ```python
 # snippet_07_04.ipynb
@@ -186,15 +172,13 @@ PDF.write(what=d, where_to="output.pdf")
 
 ```
 
-<a href="https://colab.research.google.com/github/jorisschellekens/borb-examples/blob/master/07/ipynb/snippet_07_04.ipynb" target="_parent"><img src="https://colab.research.google.com/assets/colab-badge.svg" alt="Open In Colab\"></a>
+<a href="https://colab.research.google.com/github/borb-pdf/borb_examples/blob/master/07/ipynb/snippet_07_04.ipynb" target="_parent"><img src="https://colab.research.google.com/assets/colab-badge.svg" alt="Open in Colab"/></a>
 
-![enter image description here](img/snippet_07_04.png)
+![Process diagram with progressively filled circles](img/snippet_07_04.png)
 
 ### 7.1.4 Displaying a process using `vertical_process`
 
-This example demonstrates how to create a vertical process diagram in a PDF using the borb library. The resulting visualization presents a sequence of steps arranged in a top-to-bottom flow, with each step enclosed in a rectangular block and connected by arrows.
-
-This format is particularly useful for representing hierarchical or step-by-step processes where the order of progression is crucial. The clear downward flow makes it easy to follow, making it well-suited for illustrating workflows, decision trees, or structured instructions.
+Use `vertical_process()` when you have more height than width. The arrows run from top to bottom.
 
 ```python
 # snippet_07_05.ipynb
@@ -230,17 +214,17 @@ PDF.write(what=d, where_to="snippet_07_05.pdf")
 
 ```
 
-<a href="https://colab.research.google.com/github/jorisschellekens/borb-examples/blob/master/07/ipynb/snippet_07_05.ipynb" target="_parent"><img src="https://colab.research.google.com/assets/colab-badge.svg" alt="Open In Colab\"></a>
+<a href="https://colab.research.google.com/github/borb-pdf/borb_examples/blob/master/07/ipynb/snippet_07_05.ipynb" target="_parent"><img src="https://colab.research.google.com/assets/colab-badge.svg" alt="Open in Colab"/></a>
 
-![enter image description here](img/snippet_07_05.png)
+![Process steps arranged vertically](img/snippet_07_05.png)
 
 ## 7.2 Displaying a list
 
+Use a list diagram when you want to group, compare, or rank items instead of connecting them with arrows.
+
 ### 7.2.1 Displaying a list using `block_list`
 
-This example showcases a horizontally structured list where items are arranged in an ascending layout. Each item is placed in a separate rectangular block, visually organizing multiple elements in a structured yet non-hierarchical manner.
-
-This layout is useful for categorizing related elements without implying a strict order. It works well for presenting grouped information, such as key components of a topic, parallel concepts, or categories within a dataset.
+Use `block_list()` to place related items in separate blocks without implying a sequence or rank.
 
 ```python
 # snippet_07_06.ipynb
@@ -276,15 +260,13 @@ PDF.write(what=d, where_to="output.pdf")
 
 ```
 
-<a href="https://colab.research.google.com/github/jorisschellekens/borb-examples/blob/master/07/ipynb/snippet_07_06.ipynb" target="_parent"><img src="https://colab.research.google.com/assets/colab-badge.svg" alt="Open In Colab\"></a>
+<a href="https://colab.research.google.com/github/borb-pdf/borb_examples/blob/master/07/ipynb/snippet_07_06.ipynb" target="_parent"><img src="https://colab.research.google.com/assets/colab-badge.svg" alt="Open in Colab"/></a>
 
-![enter image description here](img/snippet_07_06.png)
+![Labels in rectangular blocks](img/snippet_07_06.png)
 
 ### 7.2.2 Displaying a list using `horizontal_ascending_list`
 
-This SmartArt visualization takes the form of a stacked pyramid, where each block represents a category or key piece of information. The topmost block is the smallest, and as the pyramid descends, the blocks become progressively larger. This structure naturally emphasizes a hierarchical or progressive relationship, with the most fundamental or foundational elements at the base and more specific or refined elements at the top.
-
-This type of visualization is particularly useful in scenarios where information builds upon previous layers. It can be applied to nutritional education, illustrating the most essential nutrients needed for a balanced diet. Similarly, it works well in business strategy to represent steps in a process, such as a growth model or competency framework. Additionally, this pyramid format is effective for conceptual models, such as Maslow’s hierarchy of needs, where fundamental needs form the base, supporting higher-level aspirations at the top.
+Use `horizontal_ascending_list()` for a row of items that rise in steps. The height reflects the order of the input, not a measured value.
 
 ```python
 # snippet_07_07.ipynb
@@ -320,15 +302,13 @@ PDF.write(what=d, where_to="output.pdf")
 
 ```
 
-<a href="https://colab.research.google.com/github/jorisschellekens/borb-examples/blob/master/07/ipynb/snippet_07_07.ipynb" target="_parent"><img src="https://colab.research.google.com/assets/colab-badge.svg" alt="Open In Colab\"></a>
+<a href="https://colab.research.google.com/github/borb-pdf/borb_examples/blob/master/07/ipynb/snippet_07_07.ipynb" target="_parent"><img src="https://colab.research.google.com/assets/colab-badge.svg" alt="Open in Colab"/></a>
 
-![enter image description here](img/snippet_07_07.png)
+![Labels arranged in ascending steps](img/snippet_07_07.png)
 
 ### 7.2.3 Displaying a list using `horizontal_bullet_list`
 
-This SmartArt visualization is a horizontal bullet list, where each main category (in this case, "Cherries" and "Papaya") is represented as a separate block. Below each category, bullet points list relevant attributes or key details, such as the vitamins and nutrients associated with each fruit. The design is clean and structured, making it easy to compare information at a glance.
-
-This type of visualization is particularly useful for categorizing and comparing elements that share similar characteristics. It could be used in nutritional guides, product feature comparisons, or even task breakdowns in project management. By presenting information in a side-by-side format, this SmartArt makes it easy to identify commonalities and differences, aiding quick decision-making.
+Use `horizontal_bullet_list()` to compare groups side by side. Give each heading in `level_1_items` a corresponding list of details in `level_2_items`.
 
 ```python
 # snippet_07_08.ipynb
@@ -360,15 +340,13 @@ PDF.write(what=d, where_to="output.pdf")
 
 ```
 
-<a href="https://colab.research.google.com/github/jorisschellekens/borb-examples/blob/master/07/ipynb/snippet_07_08.ipynb" target="_parent"><img src="https://colab.research.google.com/assets/colab-badge.svg" alt="Open In Colab\"></a>
+<a href="https://colab.research.google.com/github/borb-pdf/borb_examples/blob/master/07/ipynb/snippet_07_08.ipynb" target="_parent"><img src="https://colab.research.google.com/assets/colab-badge.svg" alt="Open in Colab"/></a>
 
-![enter image description here](img/snippet_07_08.png)
+![Fruit categories with side-by-side bullet lists](img/snippet_07_08.png)
 
 ### 7.2.4 Displaying a list using `horizontal_descending_list`
 
-This SmartArt visualization represents a pyramid-like stacked list, where each block is positioned on top of another, forming a tapered structure. The topmost block is the smallest, while the bottom block is the widest, creating a visual hierarchy. The elements listed—such as "Vitamin C," "Potassium," and "Healthy Fats"—suggest a structured categorization, possibly indicating importance, abundance, or hierarchy in some way.
-
-This type of visualization is particularly useful for prioritizing or ranking information. It could be used in nutrition guides to represent the relative importance of nutrients, in business strategy to illustrate a hierarchy of goals or values, or even in education to show the building blocks of a concept. The pyramid shape naturally guides the viewer’s attention from the most critical information at the bottom to more specific or refined details at the top.
+Use `horizontal_descending_list()` to step down from left to right. Unlike a pyramid, each label occupies its own horizontal position.
 
 ```python
 # snippet_07_09.ipynb
@@ -404,19 +382,21 @@ PDF.write(what=d, where_to="output.pdf")
 
 ```
 
-<a href="https://colab.research.google.com/github/jorisschellekens/borb-examples/blob/master/07/ipynb/snippet_07_09.ipynb" target="_parent"><img src="https://colab.research.google.com/assets/colab-badge.svg" alt="Open In Colab\"></a>
+<a href="https://colab.research.google.com/github/borb-pdf/borb_examples/blob/master/07/ipynb/snippet_07_09.ipynb" target="_parent"><img src="https://colab.research.google.com/assets/colab-badge.svg" alt="Open in Colab"/></a>
 
-![enter image description here](img/snippet_07_09.png)
+![Labels arranged in descending steps](img/snippet_07_09.png)
 
 ### 7.2.5 Displaying a list using `horizontal_picture_list`
 
-This SmartArt visualization is a horizontal picture list, where each category (e.g., "Cherries" and "Papaya") is represented by an image and accompanying text. The items are arranged in a structured manner, with key nutrients (such as "Vitamin C" and "Potassium") listed as bullet points below each image. The use of pictures enhances visual engagement, making it easier to associate each category with its corresponding elements.
-
-This type of visualization is particularly useful in educational materials, product catalogs, and presentations, where visual reinforcement helps in conveying information more effectively. It can be applied in nutrition guides, marketing brochures, or training materials to illustrate key features of different items concisely. The inclusion of images adds an intuitive layer of understanding, making the content more engaging and accessible to audiences.
+Use `horizontal_picture_list()` to pair each group with an image. The pictures, headings, and lists of details must be in the same order. This example uses Pillow to create two color tiles locally. Install it with `python -m pip install Pillow`.
 
 ```python
 # snippet_07_10.ipynb
-from borb.pdf import Document, Page, PageLayout, SingleColumnLayout, SmartArt
+from pathlib import Path
+from tempfile import TemporaryDirectory
+
+from PIL import Image
+from borb.pdf import Document, Page, PageLayout, PDF, SingleColumnLayout, SmartArt
 
 # create a new Document
 d: Document = Document()
@@ -428,37 +408,43 @@ d.append_page(p)
 # use a PageLayout
 l: PageLayout = SingleColumnLayout(p)
 
-# create and add a piece of SmartArt
-l.append_layout_element(
-    SmartArt.horizontal_picture_list(
-        pictures=[
-            "https://images.unsplash.com/photo-1559181567-c3190ca9959b",
-            "https://images.unsplash.com/photo-1517282009859-f000ec3b26fe",
-        ],
-        level_1_items=["Cherries", "Papaya"],
-        level_2_items=[
-            ["Vitamin C", "Potassium"],
-            ["Vitamin C", "Vitamin A"],
-        ],
-        picture_size=(64, 64),
+# Generate picture tiles without downloading files.
+with TemporaryDirectory() as folder:
+    pictures = []
+    for i, color in enumerate(("#AA1747", "#F5AB42")):
+        picture = Path(folder) / f"tile-{i}.png"
+        Image.new("RGB", (64, 64), color).save(picture)
+        pictures.append(picture)
+
+    # create and add a piece of SmartArt
+    l.append_layout_element(
+        SmartArt.horizontal_picture_list(
+            pictures=pictures,
+            level_1_items=["Cherries", "Papaya"],
+            level_2_items=[
+                ["Vitamin C", "Potassium"],
+                ["Vitamin C", "Vitamin A"],
+            ],
+            picture_size=(64, 64),
+        )
     )
-)
 
-# store the PDF
-PDF.write(what=d, where_to="output.pdf")
-
+    # store the PDF
+    PDF.write(what=d, where_to="output.pdf")
 
 ```
 
-<a href="https://colab.research.google.com/github/jorisschellekens/borb-examples/blob/master/07/ipynb/snippet_07_10.ipynb" target="_parent"><img src="https://colab.research.google.com/assets/colab-badge.svg" alt="Open In Colab\"></a>
+<a href="https://colab.research.google.com/github/borb-pdf/borb_examples/blob/master/07/ipynb/snippet_07_10.ipynb" target="_parent"><img src="https://colab.research.google.com/assets/colab-badge.svg" alt="Open in Colab"/></a>
 
-![enter image description here](img/snippet_07_10.png)
+![Two fruit categories with images and details](img/snippet_07_10.png)
 
 ### 7.2.6 Displaying a list using `inverted_pyramid`
 
+Use `inverted_pyramid()` for a stack that is widest at the top. Each entry becomes one band.
+
 ```python
 # snippet_07_11.ipynb
-from borb.pdf import Document, Page, PageLayout, SingleColumnLayout, SmartArt
+from borb.pdf import Document, Page, PageLayout, PDF, SingleColumnLayout, SmartArt
 
 # create a new Document
 d: Document = Document()
@@ -490,15 +476,17 @@ PDF.write(what=d, where_to="output.pdf")
 
 ```
 
-<a href="https://colab.research.google.com/github/jorisschellekens/borb-examples/blob/master/07/ipynb/snippet_07_11.ipynb" target="_parent"><img src="https://colab.research.google.com/assets/colab-badge.svg" alt="Open In Colab\"></a>
+<a href="https://colab.research.google.com/github/borb-pdf/borb_examples/blob/master/07/ipynb/snippet_07_11.ipynb" target="_parent"><img src="https://colab.research.google.com/assets/colab-badge.svg" alt="Open in Colab"/></a>
 
-![enter image description here](img/snippet_07_11.png)
+![An inverted pyramid made of text bands](img/snippet_07_11.png)
 
 ### 7.2.7 Displaying a list using `pyramid`
 
+Use `pyramid()` for a stack that widens toward the base. Choose it when you want the relationships between layers to matter more than an item-by-item comparison.
+
 ```python
 # snippet_07_12.ipynb
-from borb.pdf import Document, Page, PageLayout, SingleColumnLayout, SmartArt
+from borb.pdf import Document, Page, PageLayout, PDF, SingleColumnLayout, SmartArt
 
 # create a new Document
 d: Document = Document()
@@ -530,15 +518,17 @@ PDF.write(what=d, where_to="output.pdf")
 
 ```
 
-<a href="https://colab.research.google.com/github/jorisschellekens/borb-examples/blob/master/07/ipynb/snippet_07_12.ipynb" target="_parent"><img src="https://colab.research.google.com/assets/colab-badge.svg" alt="Open In Colab\"></a>
+<a href="https://colab.research.google.com/github/borb-pdf/borb_examples/blob/master/07/ipynb/snippet_07_12.ipynb" target="_parent"><img src="https://colab.research.google.com/assets/colab-badge.svg" alt="Open in Colab"/></a>
 
-![enter image description here](img/snippet_07_12.png)
+![A pyramid made of text bands](img/snippet_07_12.png)
 
 ### 7.2.8 Displaying a list using `vertical_bullet_list`
 
+Use `vertical_bullet_list()` when the groups need to stack on the page. Each heading is followed by its own bullet list.
+
 ```python
 # snippet_07_13.ipynb
-from borb.pdf import Document, Page, PageLayout, SingleColumnLayout, SmartArt
+from borb.pdf import Document, Page, PageLayout, PDF, SingleColumnLayout, SmartArt
 
 # create a new Document
 d: Document = Document()
@@ -567,15 +557,21 @@ PDF.write(what=d, where_to="output.pdf")
 
 ```
 
-<a href="https://colab.research.google.com/github/jorisschellekens/borb-examples/blob/master/07/ipynb/snippet_07_13.ipynb" target="_parent"><img src="https://colab.research.google.com/assets/colab-badge.svg" alt="Open In Colab\"></a>
+<a href="https://colab.research.google.com/github/borb-pdf/borb_examples/blob/master/07/ipynb/snippet_07_13.ipynb" target="_parent"><img src="https://colab.research.google.com/assets/colab-badge.svg" alt="Open in Colab"/></a>
 
-![enter image description here](img/snippet_07_13.png)
+![Stacked fruit categories with bullet points](img/snippet_07_13.png)
 
 ### 7.2.9 Displaying a list using `vertical_picture_list`
 
+Use `vertical_picture_list()` to stack groups with images and details. As with the horizontal version, the inputs are paired by index.
+
 ```python
 # snippet_07_14.ipynb
-from borb.pdf import Document, Page, PageLayout, SingleColumnLayout, SmartArt
+from pathlib import Path
+from tempfile import TemporaryDirectory
+
+from PIL import Image
+from borb.pdf import Document, Page, PageLayout, PDF, SingleColumnLayout, SmartArt
 
 # create a new Document
 d: Document = Document()
@@ -587,34 +583,38 @@ d.append_page(p)
 # use a PageLayout
 l: PageLayout = SingleColumnLayout(p)
 
-# create and add a piece of SmartArt
-l.append_layout_element(
-    SmartArt.vertical_picture_list(
-        pictures=[
-            "https://images.unsplash.com/photo-1559181567-c3190ca9959b",
-            "https://images.unsplash.com/photo-1517282009859-f000ec3b26fe",
-            "https://images.unsplash.com/photo-1523049673857-eb18f1d7b578",
-        ],
-        level_1_items=["Cherries", "Papaya", "Avocado"],
-        level_2_items=[
-            ["Vitamin C", "Potassium"],
-            ["Vitamin C", "Vitamin A"],
-            ["Potassium", "Healthy Fats", "Fiber"],
-        ],
-        picture_size=(64, 64),
-    )
-)
+# Generate picture tiles without downloading files.
+with TemporaryDirectory() as folder:
+    pictures = []
+    for i, color in enumerate(("#AA1747", "#F5AB42", "#7B9C41")):
+        picture = Path(folder) / f"tile-{i}.png"
+        Image.new("RGB", (64, 64), color).save(picture)
+        pictures.append(picture)
 
-# store the PDF
-PDF.write(what=d, where_to="output.pdf")
+    # create and add a piece of SmartArt
+    l.append_layout_element(
+        SmartArt.vertical_picture_list(
+            pictures=pictures,
+            level_1_items=["Cherries", "Papaya", "Avocado"],
+            level_2_items=[
+                ["Vitamin C", "Potassium"],
+                ["Vitamin C", "Vitamin A"],
+                ["Potassium", "Healthy Fats", "Fiber"],
+            ],
+            picture_size=(64, 64),
+        )
+    )
+
+    # store the PDF
+    PDF.write(what=d, where_to="output.pdf")
 
 ```
 
-<a href="https://colab.research.google.com/github/jorisschellekens/borb-examples/blob/master/07/ipynb/snippet_07_14.ipynb" target="_parent"><img src="https://colab.research.google.com/assets/colab-badge.svg" alt="Open In Colab\"></a>
+<a href="https://colab.research.google.com/github/borb-pdf/borb_examples/blob/master/07/ipynb/snippet_07_14.ipynb" target="_parent"><img src="https://colab.research.google.com/assets/colab-badge.svg" alt="Open in Colab"/></a>
 
-![enter image description here](img/snippet_07_14.png)
+![Three fruit categories with images and details](img/snippet_07_14.png)
 
-## 7.3 Section Recap
+## 7.3 Recap
 
 - **Displaying a Process**:
     - `bending_process`: Create a flexible process diagram with customizable colors and fonts.
@@ -632,9 +632,4 @@ PDF.write(what=d, where_to="output.pdf")
     - `pyramid`: Display a standard pyramid structure.
     - `vertical_bullet_list`: Create a multi-level vertical bullet list.
     - `vertical_picture_list`: Arrange images with text in a vertical format.
-
-- **Key Features**:
-    - Supports hierarchical structures for clear organization.
-    - Customizable colors, fonts, and layout styles.
-    - Ideal for presenting structured information in PDFs.
 

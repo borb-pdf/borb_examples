@@ -89,7 +89,7 @@ Which method would you use to ensure a shape fits within a specific area while m
 
 - [ ] `fit_to_area(width, height)`
 - [ ] `resize_to_fit(width, height)`
-- [ ] `scale_to_fit(width, height)`
+- [ ] `scale_to_fit(size=(width, height))`
 - [ ] `adjust_to_area(width, height)`
 
 <details>
@@ -97,10 +97,10 @@ Which method would you use to ensure a shape fits within a specific area while m
 
 - [ ] `fit_to_area(width, height)`
 - [ ] `resize_to_fit(width, height)`
-- [x] `scale_to_fit(width, height)`
+- [x] `scale_to_fit(size=(width, height))`
 - [ ] `adjust_to_area(width, height)`
 
-The correct method to ensure a shape fits within a specific area while maintaining its aspect ratio is `scale_to_fit(width, height)`.
+The correct method to ensure a shape fits within a specific area while maintaining its aspect ratio is `scale_to_fit(size=(width, height))`.
 </details>
 
 ## Exercise 6

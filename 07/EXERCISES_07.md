@@ -1,8 +1,8 @@
-# Coding Exercises 7 | `Process` & `List` 🔄📋
+# Exercises 7: SmartArt
 
 ## Exercise 1
 ### Multiple Choice:
-Which `borb` class would you use to create a process diagram with a horizontal flow?
+Which `SmartArt` method draws a single row of steps joined by arrows, without the progressively filled circles?
 
 - [ ] `vertical_process`
 - [ ] `horizontal_pie_process`
@@ -17,12 +17,12 @@ Which `borb` class would you use to create a process diagram with a horizontal f
 - [ ] `bending_process`
 - [x] `horizontal_process`
 
-The `horizontal_process` class is specifically designed to arrange process steps in a horizontal sequence.
+`SmartArt.horizontal_process()` connects steps in a single row.
 </details>
 
 ## Exercise 2
 ### Multiple Choice:
-Which `borb` list class is best suited for presenting an image with descriptive text in a vertical layout?
+Which `SmartArt` method is best suited for presenting an image with descriptive text in a vertical layout?
 
 - [ ] `horizontal_picture_list`
 - [ ] `vertical_picture_list`
@@ -37,12 +37,12 @@ Which `borb` list class is best suited for presenting an image with descriptive 
 - [ ] `block_list`
 - [ ] `vertical_bullet_list`
 
-The `vertical_picture_list` class allows you to arrange images with accompanying text in a vertical format.
+`SmartArt.vertical_picture_list()` stacks groups of images and text.
 </details>
 
 ## Exercise 3
 ### Multiple Choice:
-Which of the following is NOT a valid `borb` list type?
+Which of these methods does not exist on `SmartArt`?
 
 - [ ] `horizontal_bullet_list`
 - [ ] `pyramid`
@@ -57,12 +57,12 @@ Which of the following is NOT a valid `borb` list type?
 - [x] `table_list`
 - [ ] `inverted_pyramid`
 
-There is no `table_list` class in `borb`. The other options are valid list types.
+`SmartArt` has the other three methods but does not have a `table_list()` method.
 </details>
 
 ## Exercise 4
 ### Multiple Choice:
-Which process visualization class creates a diagram that bends and curves instead of following a strict linear layout?
+Which `SmartArt` method can wrap a sequence onto another row?
 
 - [ ] `horizontal_process`
 - [ ] `vertical_process`
@@ -77,25 +77,25 @@ Which process visualization class creates a diagram that bends and curves instea
 - [x] `bending_process`
 - [ ] `horizontal_pie_process`
 
-The `bending_process` class allows for a more flexible, curved arrangement of process steps.
+`SmartArt.bending_process()` uses connecting arrows to show the turn between rows.
 </details>
 
 ## Exercise 5
 ### True/False:
-The `horizontal_ascending_list` in `borb` arranges items from left to right in decreasing order.
+The `horizontal_ascending_list` in `borb` places each item lower than the one before it.
 
 <details>
 <summary>Click here to view the solution</summary>
 
-False. The `horizontal_ascending_list` arranges items in an increasing order from left to right.
+False. Each item sits a little higher than the preceding one.
 </details>
 
 ## Exercise 6
 ### True/False:
-The `inverted_pyramid` list structure in `borb` visually emphasizes the most important information at the top and narrows down.
+The `inverted_pyramid` list structure in `borb` places the widest band at the bottom.
 
 <details>
 <summary>Click here to view the solution</summary>
 
-True. The `inverted_pyramid` layout presents the most critical information first and then narrows down to supporting details.
+False. The bands are widest at the top and narrow toward the bottom.
 </details>

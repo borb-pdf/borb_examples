@@ -1,10 +1,10 @@
-# 4. Exploring `Shape` 🔶
+# 4. Shapes, progress indicators, and maps
 
-![enter image description here](img/undraw_circles.png)
+![](img/undraw_circles.png)
 
 ## 4.0 The `Shape` class hierarchy
 
-The `Shape` class and its related classes form a structured hierarchy that allows for the creation and manipulation of various graphical elements within a PDF document. Understanding this hierarchy is crucial for effectively utilizing the capabilities of the `Shape` class and its derivatives. The following diagram illustrates the class hierarchy:
+`Shape` draws a path from points. `LineArt` supplies ready-made shapes; `Map` and the progress indicators cover more specific cases.
 
 ```mermaid
 graph TD
@@ -32,7 +32,7 @@ graph TD
     class Shape,ProgressBar,ProgressSquare,Map,MapOfOceania,MapOfNorthAmerica,MapOfTheContiguousUnitedStatesOfAmerica,MapOfTheWorld,MapOfAsia,MapOfEurope,MapOfAfrica,MapOfSouthAmerica,MapOfTheUnitedStatesOfAmerica gray;
 ```
 
-## 4.1 Specifing a `Shape` by hand
+## 4.1 Specifying a `Shape` by hand
 
 You can create custom shapes by manually specifying the `x` & `y` coordinates of each point that defines the shape. This flexibility allows you to design any shape you desire by plotting its vertices independently. The following example demonstrates how to specify a shape manually using the `Shape` class.
 
@@ -68,18 +68,11 @@ PDF.write(what=d, where_to="output.pdf")
 
 ```
 
-<a href="https://colab.research.google.com/github/jorisschellekens/borb-examples/blob/master/04/ipynb/snippet_04_01.ipynb" target="_parent"><img src="https://colab.research.google.com/assets/colab-badge.svg" alt="Open In Colab"/></a>
+<a href="https://colab.research.google.com/github/borb-pdf/borb_examples/blob/master/04/ipynb/snippet_04_01.ipynb" target="_parent"><img src="https://colab.research.google.com/assets/colab-badge.svg" alt="Open in Colab"/></a>
 
-![enter image description here](img/snippet_04_01.png)
+![Four-sided shape drawn from coordinates](img/snippet_04_01.png)
 
-In this example, a custom shape is added to the PDF document using the `Shape` class. Here’s how it works:
-
-1. **Import**: Start by importing the necessary classes, including Shape from borb.pdf. This sets up the environment to create and manipulate shapes within the PDF.
-
-2. **Creating a Custom Shape**: The `Shape` class is used to define a custom shape by specifying a list of `(x, y)` coordinates. Each tuple in the list represents a point in the 2D space of the PDF page. These points are connected in sequence to form the outlined shape. In this example, the coordinates parameter defines a shape with the following points: `(0.0, 0.0)`, `(75.0, 0.0)`, `(100.0, 100.0)`, `(25.0, 100.0)`, `(0.0, 0.0)`. These points outline a simple quadrilateral that returns to the starting point, ensuring the shape is closed.
-3. **Integration**: The shape is added to the layout using the `append_layout_element` method of the `SingleColumnLayout`. This method integrates the shape into the PDF's content flow, displaying it as part of the document.
-
-By manually specifying the coordinates of each point, you can create intricate and unique shape designs to enhance the visual complexity and customization of your PDF documents.
+The coordinates are connected in order. Repeat the first point at the end if you want to close the outline.
 
 ## 4.2 Using `LineArt`
 
@@ -107,19 +100,11 @@ PDF.write(what=d, where_to="output.pdf")
 
 ```
 
-<a href="https://colab.research.google.com/github/jorisschellekens/borb-examples/blob/master/04/ipynb/snippet_04_02.ipynb" target="_parent"><img src="https://colab.research.google.com/assets/colab-badge.svg" alt="Open In Colab"/></a>
+<a href="https://colab.research.google.com/github/borb-pdf/borb_examples/blob/master/04/ipynb/snippet_04_02.ipynb" target="_parent"><img src="https://colab.research.google.com/assets/colab-badge.svg" alt="Open in Colab"/></a>
 
-![enter image description here](img/snippet_04_02.png)
+![Six-pointed star drawn using LineArt](img/snippet_04_02.png)
 
-In this example, a predefined shape is added to the PDF document using the `LineArt` class. Here’s how it works:
-
-1. **Import**: Begin by importing the necessary classes, including `LineArt` from `borb.pdf`. This prepares the environment to utilize predefined shapes within the PDF.
-
-2. **Using `LineArt`**: The `LineArt` class provides a variety of predefined shapes that can be easily added to your document. In this example, `LineArt.six_pointed_star()` is used to add a six-pointed star shape. This method eliminates the need to manually define each point of the shape, streamlining the process of adding complex designs.
-
-3. **Integration**: The shape is added to the layout using the `append_layout_element` method of the `SingleColumnLayout`. This method integrates the shape into the PDF's content flow, ensuring it is displayed as part of the document.
-
-By using `LineArt`, you can efficiently incorporate intricate and visually appealing shapes into your PDF documents, enhancing their design and aesthetic without the complexity of manual shape creation.
+`LineArt.six_pointed_star()` returns a shape ready to append to the layout.
 
 ## 4.3 Setting `fill_color` and `stroke_color`
 
@@ -167,23 +152,11 @@ PDF.write(what=d, where_to="output.pdf")
 
 ```
 
-<a href="https://colab.research.google.com/github/jorisschellekens/borb-examples/blob/master/04/ipynb/snippet_04_03.ipynb" target="_parent"><img src="https://colab.research.google.com/assets/colab-badge.svg" alt="Open In Colab"/></a>
+<a href="https://colab.research.google.com/github/borb-pdf/borb_examples/blob/master/04/ipynb/snippet_04_03.ipynb" target="_parent"><img src="https://colab.research.google.com/assets/colab-badge.svg" alt="Open in Colab"/></a>
 
-![enter image description here](img/snippet_04_03.png)
+![Blue shape with a yellow outline](img/snippet_04_03.png)
 
-
-In this example, a custom shape is added to the PDF with specified `fill_color` and `stroke_color`. Here’s how it works:
-
-1. **Import**: Begin by importing the necessary classes, including `Shape` and `X11Color` from `borb.pdf`. This allows you to create shapes and apply color settings.
-
-2. **Creating a Custom Shape**: The `Shape` class is used to define a shape with a list of `(x, y)` coordinates. These points outline the shape, which is then customized with color properties.
-
-3. **Setting Colors**:
-
-* `stroke_color`: This parameter sets the color of the shape's outline. In this example, it is set to `X11Color.YELLOW_MUNSELL`, giving the shape a yellow border.
-* `fill_color`: This parameter sets the color of the shape's interior. Here, it is set to `X11Color.PRUSSIAN_BLUE`, filling the shape with a deep blue color.
-
-4. **Integration**: The shape, with its color settings, is added to the layout using the `append_layout_element` method of the `SingleColumnLayout`. This method integrates the shape into the PDF's content flow, ensuring it is displayed as part of the document.
+`fill_color` colors the interior; `stroke_color` colors the outline. Here the dark-blue fill makes the yellow stroke easy to see.
 
 ## 4.4 Setting `line_width`
 
@@ -222,21 +195,11 @@ PDF.write(what=d, where_to="output.pdf")
 
 ```
 
-<a href="https://colab.research.google.com/github/jorisschellekens/borb-examples/blob/master/04/ipynb/snippet_04_04.ipynb" target="_parent"><img src="https://colab.research.google.com/assets/colab-badge.svg" alt="Open In Colab"/></a>
+<a href="https://colab.research.google.com/github/borb-pdf/borb_examples/blob/master/04/ipynb/snippet_04_04.ipynb" target="_parent"><img src="https://colab.research.google.com/assets/colab-badge.svg" alt="Open in Colab"/></a>
 
-![enter image description here](img/snippet_04_04.png)
+![Shape with a thicker outline](img/snippet_04_04.png)
 
-In this example, a custom shape is added to the PDF document with a specified `line_width`. Here’s how it works:
-
-1. **Import**: Start by importing the necessary classes, such as `Shape` from `borb.pdf`. This enables you to create and manipulate shapes within the PDF.
-
-2. **Creating a Custom Shape**: The Shape class is used to define a shape with a list of `(x, y)` coordinates. These points outline the shape, and then you can customize its border by setting the `line_width`.
-
-3. **Setting `line_width`**: The `line_width` parameter controls the thickness of the shape's outline. In this example, it is set to 2, which means the outline will be drawn with a moderate thickness, making it more noticeable than a default thin line.
-
-4. **Integration**: The shape, with its specified `line_width`, is added to the layout using the `append_layout_element` method of the `SingleColumnLayout`. This method integrates the shape into the PDF's content flow, ensuring it is displayed as part of the document.
-
-By setting `line_width`, you can fine-tune the visual impact of shapes in your PDF documents, either emphasizing their borders or keeping them minimal as per your design requirements.
+`line_width` sets the stroke thickness in points. This example uses two points.
 
 ## 4.5 Using the Convenience Methods on `Shape`
 
@@ -256,7 +219,7 @@ The `Shape` class in `borb` provides several convenience methods that simplify t
 
 These convenience methods make it easier to manipulate shapes in `borb`, allowing you to create complex and visually appealing designs with minimal effort.
 
-```
+```python
 # snippet_04_05.ipynb
 from borb.pdf import Document, LineArt, Page, PageLayout, PDF, SingleColumnLayout
 
@@ -277,9 +240,11 @@ l.append_layout_element(LineArt.six_pointed_star().smooth())
 PDF.write(what=d, where_to="output.pdf")
 ```
 
-<a href="https://colab.research.google.com/github/jorisschellekens/borb-examples/blob/master/04/ipynb/snippet_04_05.ipynb" target="_parent"><img src="https://colab.research.google.com/assets/colab-badge.svg" alt="Open In Colab"/></a>
+<a href="https://colab.research.google.com/github/borb-pdf/borb_examples/blob/master/04/ipynb/snippet_04_05.ipynb" target="_parent"><img src="https://colab.research.google.com/assets/colab-badge.svg" alt="Open in Colab"/></a>
 
-![enter image description here](img/snippet_04_05.png)
+![Transformed line-art shape](img/snippet_04_05.png)
+
+The example combines two transformations. `scale_to_fit(size=(width, height))` fits an element into a box and preserves its proportions.
 
 ## 4.6 `ProgressBar` and `ProgressSquare`
 
@@ -315,17 +280,11 @@ PDF.write(what=d, where_to="output.pdf")
 
 ```
 
-<a href="https://colab.research.google.com/github/jorisschellekens/borb-examples/blob/master/04/ipynb/snippet_04_06.ipynb" target="_parent"><img src="https://colab.research.google.com/assets/colab-badge.svg" alt="Open In Colab"/></a>
+<a href="https://colab.research.google.com/github/borb-pdf/borb_examples/blob/master/04/ipynb/snippet_04_06.ipynb" target="_parent"><img src="https://colab.research.google.com/assets/colab-badge.svg" alt="Open in Colab"/></a>
 
-![enter image description here](img/snippet_04_06.png)
+![Horizontal progress bar](img/snippet_04_06.png)
 
-In this example, a ProgressBar is added to the PDF document:
-
-1. **Import**: Import the `ProgressBar` class from `borb.pdf`.
-
-2. **Adding a `ProgressBar`**: The `ProgressBar` is created with a `value` of `40` and a `max_value` of `100`, indicating 40% completion. The `size` parameter specifies the dimensions of the progress bar, set to 100x15 pixels.
-
-3. **Integration**: The progress bar is added to the layout using the `append_layout_element` method of the `SingleColumnLayout`, integrating it into the PDF's content flow.
+The bar shows the ratio of `value` to `max_value`.
 
 ### 4.6.2 Using `ProgressSquare`
 
@@ -357,23 +316,15 @@ PDF.write(what=d, where_to="output.pdf")
 
 ```
 
-<a href="https://colab.research.google.com/github/jorisschellekens/borb-examples/blob/master/04/ipynb/snippet_04_07.ipynb" target="_parent"><img src="https://colab.research.google.com/assets/colab-badge.svg" alt="Open In Colab"/></a>
+<a href="https://colab.research.google.com/github/borb-pdf/borb_examples/blob/master/04/ipynb/snippet_04_07.ipynb" target="_parent"><img src="https://colab.research.google.com/assets/colab-badge.svg" alt="Open in Colab"/></a>
 
-![enter image description here](img/snippet_04_07.png)
+![Square progress indicator](img/snippet_04_07.png)
 
-In this example, a `ProgressSquare` is added to the PDF document:
-
-1. **Import**: Import the `ProgressSquare` class from `borb.pdf`.
-
-2. **Adding a `ProgressSquare`**: The `ProgressSquare` is created with a `value` of `40` and a `max_value` of `100`, indicating 40% completion. The `size` parameter specifies the dimensions of the square, set to 32 pixels.
-
-3. **Integration**: The progress square is added to the layout using the `append_layout_element` method of the `SingleColumnLayout`, integrating it into the PDF's content flow.
-
-By using `ProgressBar` and `ProgressSquare`, you can effectively visualize progress in your PDF documents, enhancing their functionality and aesthetic appeal.
+Use `ProgressSquare` when you need the same ratio to fit in a square.
 
 ## 4.7 Using `Map`
 
-If you need to include a map in your PDF document, `borb` provides a convenient way to do so with its `Map` class and its subclasses. These classes offer various line drawings of maps, allowing you to integrate geographical representations seamlessly. The following example demonstrates how to use the `Map` class to add a map of the United States to a PDF.
+Start with a map of the contiguous United States. Give all states a neutral fill, highlight Texas by name, and fit the map in a 200-point square without changing its aspect ratio.
 
 ```python3
 # snippet_04_08.ipynb
@@ -403,7 +354,7 @@ l.append_layout_element(
         fill_color=X11Color.LIGHT_GRAY, stroke_color=X11Color.WHITE, line_width=0.1
     )
     .set_fill_color(fill_color=X11Color.YELLOW_MUNSELL, name="Texas")
-    .scale_to_fit(width=200, height=200)
+    .scale_to_fit(size=(200, 200))
 )
 
 # Write the PDF
@@ -411,29 +362,11 @@ PDF.write(what=d, where_to="output.pdf")
 
 ```
 
-<a href="https://colab.research.google.com/github/jorisschellekens/borb-examples/blob/master/04/ipynb/snippet_04_08.ipynb" target="_parent"><img src="https://colab.research.google.com/assets/colab-badge.svg" alt="Open In Colab"/></a>
+<a href="https://colab.research.google.com/github/borb-pdf/borb_examples/blob/master/04/ipynb/snippet_04_08.ipynb" target="_parent"><img src="https://colab.research.google.com/assets/colab-badge.svg" alt="Open in Colab"/></a>
 
-![enter image description here](img/snippet_04_08.png)
+![Map of the contiguous United States with Texas highlighted](img/snippet_04_08.png)
 
-In this example, a map of the United States is added to the PDF document using the Map class. Here’s how it works:
-
-1. **Import**: Begin by importing the necessary classes, including `MapOfTheContiguousUnitedStatesOfAmerica` from `borb.pdf`. This prepares the environment to utilize map elements within the PDF.
-
-2. **Adding a `Map`**: The `MapOfTheContiguousUnitedStatesOfAmerica` class is used to create a map element. The fill_color parameter is set to `X11Color.LIGHT_GRAY`, and the stroke_color is set to `X11Color.WHITE`, with a `line_width` of `0.1`. These settings define the initial appearance of the map.
-
-3. **Customizing the `Map`**: The `set_fill_color` method is used to change the fill color of a specific region, in this case, `"Texas"`, to `X11Color.YELLOW_MUNSELL`. This customization allows you to highlight specific areas on the map.
-
-4. **Integration**: The map is added to the layout using the `append_layout_element` method of the `SingleColumnLayout`. This method integrates the map into the PDF's content flow, ensuring it is displayed as part of the document.
-
-By using the `Map` class and its subclasses, you can effectively incorporate detailed and customizable maps into your PDF documents, enhancing their informational content and visual appeal.
-
-### 📣 Important
-
-- `set_fill_color`: This method allows you to set the fill color of a specific region within a `Map`. Depending on the type of map, this region could be a state, a country, or a broader geographical area. By changing the fill color, you can highlight specific regions to draw attention or convey information.
-- `set_stroke_color`: Similar to `set_fill_color`, this method lets you set the stroke color of a specific region. The stroke color defines the outline of the region, allowing you to emphasize borders or create contrast with the fill color.
-- `Map` Subclasses: `MapOfOceania`, `MapOfNorthAmerica`, `MapOfTheContiguousUnitedStatesOfAmerica`, `MapOfTheWorld`, `MapOfAsia`, `MapOfEurope`, `MapOfAfrica`, `MapOfSouthAmerica`, `MapOfTheUnitedStatesOfAmerica`.
-
-These customization options are invaluable in reports where you want to color a map according to specific criteria, such as demographic data, economic indicators, or geographical highlights. By using these methods, you can effectively communicate complex information through visual means, making your reports more engaging and informative.
+Use `set_fill_color` to highlight a named region and `set_stroke_color` to change its outline. Region names vary by map.
 
 ## Section Recap
 

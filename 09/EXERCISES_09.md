@@ -1,4 +1,4 @@
-# Coding Exercises 9 | `Templates` 🎨  
+# Chapter 9 exercises: Document templates
 
 ## Exercise 1  
 ### Multiple Choice:  
@@ -10,7 +10,7 @@ Which method is used to add an image and text to a `Slideshow`?
 - [ ] `insert_image_text()`  
 
 <details>  
-<summary>Click here to view the solution</summary>  
+<summary>Show solution</summary>
 
 - [ ] `append_image()`  
 - [ ] `append_text_with_image()`  
@@ -33,7 +33,7 @@ Which method would you use to add a pie chart with a description?
 - [ ] `insert_piechart()`  
 
 <details>  
-<summary>Click here to view the solution</summary>  
+<summary>Show solution</summary>
 
 - [ ] `append_chart_and_text()`  
 - [ ] `append_pie_chart_description()`  
@@ -48,12 +48,12 @@ The `append_pie_chart_and_text()` method adds a pie chart with a descriptive tex
 
 ## Exercise 3  
 ### True/False:  
-The `Slideshow` class automatically starts a new slide when one is full.  
+A call to `append_pie_chart_and_text()` starts a new slide.
 
 <details>  
-<summary>Click here to view the solution</summary>  
+<summary>Show solution</summary>
 
-True. `Slideshow` automatically adds a new slide when content exceeds the available space.  
+True. The call adds a new page for the chart and its accompanying text.
 
 </details>  
 
@@ -69,7 +69,7 @@ Which method would you use to include a bar chart in a `Slideshow`?
 - [ ] `insert_bar_chart()`  
 
 <details>  
-<summary>Click here to view the solution</summary>  
+<summary>Show solution</summary>
 
 - [ ] `append_chart()`  
 - [ ] `append_barchart_and_text()`  
@@ -92,7 +92,7 @@ Which of the following is NOT a valid method in `Slideshow`?
 - [x] `append_text_block()`  
 
 <details>  
-<summary>Click here to view the solution</summary>  
+<summary>Show solution</summary>
 
 - [ ] `append_quote_and_text()`  
 - [ ] `append_qr_code_and_text()`  

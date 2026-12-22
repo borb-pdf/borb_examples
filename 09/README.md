@@ -1,6 +1,10 @@
-# 9. Using `Templates`
+# 9. Creating documents with templates
 
-![enter image description here](img/undraw_building_websites.png)
+![Illustration of building a page from components](img/undraw_building_websites.png)
+
+Use a template when the document has a familiar structure. The template supplies the layout; you supply the content.
+
+The image slide, chart, resume and invoice examples use image support. Install `borb[image]` before running them. The resume also needs internet access for the contact icons downloaded by the template.
 
 ## 9.0 `DocumentLayout` hierarchy
 
@@ -28,29 +32,44 @@ graph TD
 
 ## 9.1 Using `Slideshow`
 
-The `Slideshow` class allows you to create structured presentations with ease. Let's explore how to use it by adding an image and some text to a slideshow:
+Use `Slideshow` for a PDF with one slide per page. This example draws a simple route with Pillow, then places it beside the slide text.
 
 ```python
 # snippet_09_01.ipynb
-from borb.pdf import Lipsum, Slideshow
+from pathlib import Path
+from tempfile import TemporaryDirectory
 
-(
-    Slideshow()
-    .append_image_and_text(
-        text=Lipsum.generate_lorem_ipsum(500),
-        title=Lipsum.generate_lorem_ipsum(50),
-        path_or_url="https://images.unsplash.com/photo-1501438400798-b40ff50396c8",
+from PIL import Image, ImageDraw
+
+from borb.pdf import Slideshow
+
+with TemporaryDirectory() as directory:
+    image_path = Path(directory) / "route.png"
+    with Image.new("RGB", (480, 300), "#e8f4f8") as image:
+        draw = ImageDraw.Draw(image)
+        points = [(70, 224), (238, 100), (398, 188)]
+        draw.line(points, fill="#145b73", width=10)
+        for x, y in points:
+            draw.ellipse((x - 12, y - 12, x + 12, y + 12), fill="#145b73")
+        image.save(image_path)
+
+    (
+        Slideshow()
+        .append_image_and_text(
+            path_or_url=image_path,
+            text="The route connects three stops along the coast.",
+            title="A day by the sea",
+        )
+        .save("coastal-route.pdf")
     )
-).save("output.pdf")
-
 
 ```
 
-<a href="https://colab.research.google.com/github/jorisschellekens/borb-examples/blob/master/09/ipynb/snippet_09_01.ipynb" target="_parent"><img src="https://colab.research.google.com/assets/colab-badge.svg" alt="Open In Colab"/></a>
+[![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/borb-pdf/borb_examples/blob/master/09/ipynb/snippet_09_01.ipynb)
 
-![enter image description here](img/snippet_09_01.png)
+![Landscape slide with a coastal route diagram and text](img/snippet_09_01.png)
 
-And similarly you can easily create a `Slideshow` containing a pie chart:
+For a chart instead of a picture, pass the values and the matching labels to `append_pie_chart_and_text()`.
 
 ```python
 # snippet_09_02.ipynb
@@ -68,13 +87,13 @@ from borb.pdf import Lipsum, Slideshow
 
 ```
 
-<a href="https://colab.research.google.com/github/jorisschellekens/borb-examples/blob/master/09/ipynb/snippet_09_02.ipynb" target="_parent"><img src="https://colab.research.google.com/assets/colab-badge.svg" alt="Open In Colab"/></a>
+[![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/borb-pdf/borb_examples/blob/master/09/ipynb/snippet_09_02.ipynb)
 
-![enter image description here](img/snippet_09_02.png)
+![Slide with a pie chart and accompanying text](img/snippet_09_02.png)
 
-### 9.1.2 Key Methods in `Slideshow`
+### 9.1.1 Key Methods in `Slideshow`
 
-The `Slideshow` class provides various methods to add content seamlessly:
+Choose an append method for the content you want on a new slide:
 
 - `append_avatar`
 - `append_avatar_and_text`
@@ -116,21 +135,53 @@ The `Slideshow` class provides various methods to add content seamlessly:
 
 ## 9.2 Using `A4Portrait`
 
-### 9.2.1 Key Methods in `A4Portrait`
+Use `A4Portrait` for a report or handout. Unlike a slideshow, its sections flow down the page. For example, put the summary in a single column and the findings and next steps side by side.
+
+```python
+# snippet_09_05.ipynb
+from borb.pdf import A4Portrait
+
+(
+    A4Portrait()
+    .append_section_title("Quarterly report")
+    .append_single_column_of_text(
+        "We shipped the reporting dashboard and ran a pilot with three teams."
+    )
+    .append_two_columns_of_text(
+        text_left="What worked: setup took less than ten minutes.",
+        text_right="Next step: add a CSV export and invite more pilot teams.",
+    )
+    .save("quarterly-report.pdf")
+)
+```
+
+[![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/borb-pdf/borb_examples/blob/master/09/ipynb/snippet_09_05.ipynb)
+
+![A4 portrait report with a summary and two columns](img/snippet_09_05.png)
+
+### 9.2.1 Key methods in `A4Portrait`
+
+- `append_section_title()` starts a section with a heading.
+- `append_single_column_of_text()` places text across the available width.
+- `append_two_columns_of_text()` puts two blocks of text side by side.
+- `append_ordered_list()` and `append_unordered_list()` add numbered or bulleted items.
+- `save()` writes the assembled report to a PDF.
 
 ## 9.3 Using `A4PortraitResume`
 
-Creating a professional resume can be a time-consuming task, especially when it comes to formatting, aligning sections, and maintaining consistency. With the `A4PortraitResume` class, borb streamlines this process by providing a comprehensive, customizable solution for creating a professional resume in A4 portrait layout. This class offers a wide range of methods to easily add various sections to your resume, such as personal information, contact details, work experience, education, skills, and more.
-
-By leveraging the `A4PortraitResume` class, you can ensure that your resume follows a clean, structured format that looks polished and professional. Whether you're crafting your resume for the first time or updating it with new experiences, this class simplifies the layout, formatting, and design, allowing you to focus on the content itself. You can also include essential details like profile pictures, social media links, and honors or awards, creating a dynamic and visually appealing resume. With built-in support for easy customizations, you can tailor your resume's appearance and structure to suit your specific needs.
-
-This class is particularly useful for professionals who need to create resumes quickly and consistently. For example, recruiters or career coaches can use it to generate resumes for clients in a matter of minutes. Likewise, freelancers or job seekers can take advantage of its capabilities to maintain a ready-to-go resume that is both professional and easily updated.
-
-Let's look at a practical example:
+Set the contact details with the `set_…()` methods, then append one entry for each job, language, skill or award. This example uses fictional contact details and a generated placeholder image.
 
 ```python
 # snippet_09_03.ipynb
+from pathlib import Path
+
+from PIL import Image, ImageDraw
+
 from borb.pdf import A4PortraitResume
+
+with Image.new("RGB", (160, 160), "#e8f4f8") as portrait:
+    ImageDraw.Draw(portrait).text((65, 73), "AJ", fill="#145b73")
+    portrait.save("alex-profile.png")
 
 (
     A4PortraitResume()
@@ -138,7 +189,7 @@ from borb.pdf import A4PortraitResume
     .set_about_me(
         "I'm a passionate problem solver and technology enthusiast. I enjoy tackling challenges, building innovative solutions, and playing strategy games in my spare time."
     )
-    .set_picture("https://images.unsplash.com/photo-1499996860823-5214fcc65f8f")
+    .set_picture(Path("alex-profile.png"))
     .append_honors_or_award("Employee of the Year - TechInnovate")
     .append_honors_or_award("Hackathon Winner - CodeFest 2023")
     .append_honors_or_award("Published in TechWorld Magazine")
@@ -149,7 +200,7 @@ from borb.pdf import A4PortraitResume
     .append_skill("3D Modeling")
     .append_skill("Digital Painting")
     .append_skill("Competitive Gaming")
-    .set_email("alex.johnson.fake@gmail.com")
+    .set_email("alex.johnson@example.com")
     .set_linkedin("alexjohnson_fakelinkedin")
     .set_twitter("alex_fake_twitter")
     .set_phone_nr("+1 555 123 4567")
@@ -179,11 +230,11 @@ from borb.pdf import A4PortraitResume
 
 ```
 
-<a href="https://colab.research.google.com/github/jorisschellekens/borb-examples/blob/master/09/ipynb/snippet_09_03.ipynb" target="_parent"><img src="https://colab.research.google.com/assets/colab-badge.svg" alt="Open In Colab"/></a>
+[![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/borb-pdf/borb_examples/blob/master/09/ipynb/snippet_09_03.ipynb)
 
-![enter image description here](img/snippet_09_03.png)
+![Resume template layout with contact information and work experience](img/snippet_09_03.png)
 
-### 9.3.2 Key Methods in `A4PortraitResume`
+### 9.3.1 Key Methods in `A4PortraitResume`
 
 - **`set_name(name: str)`**: Sets the candidate's name on the resume. This will appear prominently at the top of the resume.
 - **`set_email(email: str)`**: Sets the candidate's email address in the contact information section of the resume.
@@ -191,7 +242,7 @@ from borb.pdf import A4PortraitResume
 - **`set_phone_nr(phone_nr: str)`**: Includes the candidate's phone number in the contact information section.
 - **`set_location(location: str)`**: Adds the candidate's location (e.g., city, country) to the resume.
 - **`set_twitter(twitter: str)`**: Sets the candidate's Twitter handle in the contact section of the resume.
-- **`set_picture(picture_url: str)`**: Sets the URL for the candidate's profile picture, which is included on the resume.
+- **`set_picture()`**: Set the profile image. Use a URL string for a remote image or a `Path` for a local file.
 - **`set_about_me(about_me: str)`**: Adds a brief personal summary or "About Me" section to introduce the candidate's background.
 - **`append_honors_or_award(honor_or_award: str)`**: Appends an honor or award to the honors and awards section of the resume.
 - **`append_language_and_proficiency(language: str, proficiency_on_a_scale_of_1_to_5: int)`**: Adds a language and its proficiency level (on a scale of 1 to 5) to the languages section of the resume.
@@ -199,29 +250,29 @@ from borb.pdf import A4PortraitResume
 - **`append_work_experience(company: str, description: str, from_date: str, tags: typing.List[str], to_date: str)`**: Adds a work experience entry, including the company, job description, start and end dates, and tags to highlight key skills or technologies used.
 - **`save(path: str)`**: Saves the generated resume to a specified file path in PDF format.
 
-Each of these methods is designed to simplify the creation and customization of your resume, offering flexibility and allowing you to quickly add essential information such as contact details, work experience, skills, and more. This makes the `A4PortraitResume` class a valuable tool for anyone needing to create a professional resume in a standardized, easily editable format.
-
 ## 9.4 Using `A4PortraitInvoice`
 
-One of the most valuable features of `borb` is its ability to generate professional, structured invoices effortlessly. With the `A4PortraitInvoice` class, you can create polished invoices in just a few lines of code, eliminating the need for manual formatting or external design tools. Whether you're a freelancer, a small business owner, or part of a larger organization, automating invoice creation can save time and reduce errors. 
-
-This class provides an intuitive, method-chaining API that allows you to specify key invoice details, such as invoice number, date, due date, and currency. You can define billing and shipping addresses, add line items with descriptions and pricing, apply taxes and discounts, and even include custom terms and conditions. The result is a clean, well-structured PDF invoice that is both professional and easy to read.
-
-By handling layout, formatting, and calculations behind the scenes, `A4PortraitInvoice` ensures that invoices are consistent and error-free. This is particularly useful for businesses that need to generate invoices dynamically, whether for e-commerce transactions, consulting services, or recurring billing. Now, let’s explore a practical example.
+Pass the invoice details, line items and totals to `A4PortraitInvoice`. The template lays them out; you still supply the amounts, taxes, discounts and final total. This example uses fixed dates and a generated logo.
 
 ```python
 # snippet_09_04.ipynb
+from datetime import datetime
+from pathlib import Path
+
+from PIL import Image, ImageDraw
+
 from borb.pdf import A4PortraitInvoice
-import datetime
+
+with Image.new("RGB", (64, 64), "#145b73") as logo:
+    ImageDraw.Draw(logo).text((13, 27), "ACME", fill="white")
+    logo.save("invoice-logo.png")
 
 invoice = (
     A4PortraitInvoice()
-    .set_nr("INV-2024-001")
-    .set_logo(
-        "https://raw.githubusercontent.com/jorisschellekens/borb/refs/heads/master/logo/borb_64.png"
-    )
-    .set_date(datetime.datetime.now())
-    .set_due_date(datetime.datetime.now() + datetime.timedelta(days=30))
+    .set_invoice_nr("INV-2025-001")
+    .set_logo(Path("invoice-logo.png"))
+    .set_date(datetime(2025, 3, 1))
+    .set_due_date(datetime(2025, 3, 31))
     .set_currency_abbreviation("USD")
     .set_address("Company Name", "123 Business St", "New York, NY", "10001", "USA")
     .set_bill_to("Client Name", "456 Client Rd", "Los Angeles, CA", "90001", "USA")
@@ -239,15 +290,15 @@ invoice.save("invoice.pdf")
 
 ```
 
-<a href="https://colab.research.google.com/github/jorisschellekens/borb-examples/blob/master/09/ipynb/snippet_09_04.ipynb" target="_parent"><img src="https://colab.research.google.com/assets/colab-badge.svg" alt="Open In Colab"/></a>
+[![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/borb-pdf/borb_examples/blob/master/09/ipynb/snippet_09_04.ipynb)
 
-![enter image description here](img/snippet_09_04.png)
+![Invoice template with sender, recipient and line-item details](img/snippet_09_04.png)
 
-### 9.4.2 Key Methods in `A4PortraitInvoice`
+### 9.4.1 Key Methods in `A4PortraitInvoice`
 
-The `A4PortraitInvoice` class provides a structured way to generate professional invoices in PDF format. It includes methods to set invoice details, addresses, line items, and totals, ensuring a well-formatted document. Below are the essential methods you can use:
+Set the invoice details before calling `save()`:
 
-- **`set_nr(nr: str)`** – Set the invoice number.
+- **`set_invoice_nr(invoice_nr: str)`** – Set the invoice number.
 - **`set_date(date: datetime.datetime)`** – Specify the invoice date.
 - **`set_due_date(due_date: datetime.datetime)`** – Define the due date for payment.
 - **`set_currency_abbreviation(currency: str)`** – Set the currency abbreviation (e.g., `"USD"`).
@@ -262,32 +313,11 @@ The `A4PortraitInvoice` class provides a structured way to generate professional
 - **`set_terms_and_conditions(terms: str)`** – Include payment terms and conditions.
 - **`save(path: str)`** – Save the invoice as a PDF file.
 
-By using these methods, you can easily generate detailed invoices programmatically, ensuring consistency and professionalism in your documents.
+## 9.5 Chapter recap
 
-The `A4PortraitInvoice` class is designed to help you create professional invoices in PDF format with ease. It allows you to set key invoice details, such as the invoice number, date, due date, and currency. Additionally, you can define billing and shipping addresses, add line items, apply taxes and discounts, and include terms and conditions—all through a straightforward method-chaining approach.
+- Use `Slideshow` to add one slide at a time.
+- Use `A4Portrait` to assemble a report from reusable sections.
+- Use `A4PortraitResume` or `A4PortraitInvoice` when you have structured data for those document types.
+- Use a page layout directly when you need more control over individual elements.
 
-## 9.5 Section Recap
-
-In this chapter, you explored how borb simplifies PDF generation through prebuilt layout templates:
-
-- `Slideshow`
-  - Enables the creation of visually engaging presentations.
-  - Supports rich content types such as images, charts, avatars, quotes, and structured text.
-  - Offers over 30 append_* methods for rapid slide composition.
-  - Ideal for reports, decks, dashboards, and visual storytelling.
-
-- `A4Portrait`
-  - Section placeholder – expand with specific examples or remove if unused.
-    
-- `A4PortraitResume`
-  - Provides a clean, customizable format for professional resumes.
-  - Allows structured input of skills, languages, work experience, awards, and social profiles.
-  - Reduces time spent on formatting by handling layout automatically.
-  - Especially useful for recruiters, career coaches, and job seekers.
-
-- `A4PortraitInvoice`
-  - Automates professional invoice generation.
-  - Handles totals, taxes, line items, addresses, and terms with minimal code.
-  - Perfect for freelancers, businesses, or anyone needing quick, repeatable invoicing.
-
-Each class is built on top of DocumentLayout, allowing consistent design principles across different use cases. By leveraging these templates, you can drastically reduce boilerplate code and focus on your document’s content and logic.
+Try the [chapter exercises](EXERCISES_09.md) to check which template methods you’d use.

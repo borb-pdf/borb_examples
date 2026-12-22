@@ -1,12 +1,12 @@
-# 10. Showcase(s)
+# 10. Building complete documents
 
-![enter image description here](img/undraw_gift.png)
+![Illustration of opening a package](img/undraw_gift.png)
 
 ## 10.0 Creating an invoice
 
-We'll start with the fundamental "Hello, World" template—something you should have ingrained in your memory by now. This basic setup ensures that we have a working PDF document with a single page and layout before we start adding content.
+Start with a blank PDF and a single-column layout. Each step adds one part of the invoice. The steps that draw a logo need the image extra: `python -m pip install "borb[image]"`.
 
-```python3
+```python
 # snippet_10_01.ipynb
 from borb.pdf import Document, Page, PageLayout, PDF, SingleColumnLayout
 
@@ -21,17 +21,17 @@ PDF.write(what=doc, where_to="output.pdf")
 
 ```
 
-<a href="https://colab.research.google.com/github/jorisschellekens/borb-examples/blob/master/10/ipynb/snippet_10_01.ipynb" target="_parent"><img src="https://colab.research.google.com/assets/colab-badge.svg" alt="Open In Colab"/></a>
+[![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/borb-pdf/borb_examples/blob/master/10/ipynb/snippet_10_01.ipynb)
 
 
-![enter image description here](img/snippet_10_01.png)
+![Empty A4 invoice page](img/snippet_10_01.png)
 
-Before diving into the details, it's important to consider the structure of the PDF we're creating. Rather than manually positioning content, we can leverage layout mechanisms to simplify the process and maintain a clean design.
+Add the company logo as an `Image`. This example draws a placeholder so you can run it without downloading a file.
 
-One of the first elements to include is the company logo. This is a straightforward addition using an `Image` object:
-
-```python3
+```python
 # snippet_10_02.ipynb
+from PIL import Image as PillowImage, ImageDraw
+
 from borb.pdf import Document, Image, Page, PageLayout, PDF, SingleColumnLayout
 
 doc: Document = Document()
@@ -41,10 +41,12 @@ doc.append_page(page)
 
 layout: PageLayout = SingleColumnLayout(page)
 
-# add company logo
+# Draw a placeholder company logo.
+logo = PillowImage.new("RGB", (64, 64), "#145b73")
+ImageDraw.Draw(logo).text((13, 27), "ACME", fill="white")
 layout.append_layout_element(
     Image(
-        "https://raw.githubusercontent.com/jorisschellekens/borb/master/logo/borb_64.png",
+        logo,
         size=(64, 64),
     )
 )
@@ -53,9 +55,9 @@ PDF.write(what=doc, where_to="output.pdf")
 
 ```
 
-<a href="https://colab.research.google.com/github/jorisschellekens/borb-examples/blob/master/10/ipynb/snippet_10_02.ipynb" target="_parent"><img src="https://colab.research.google.com/assets/colab-badge.svg" alt="Open In Colab"/></a>
+[![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/borb-pdf/borb_examples/blob/master/10/ipynb/snippet_10_02.ipynb)
 
-![enter image description here](img/snippet_10_02.png)
+![Invoice page with a company logo](img/snippet_10_02.png)
 
 The next section of our invoice is the header, which typically contains essential details such as:
 
@@ -65,8 +67,10 @@ The next section of our invoice is the header, which typically contains essentia
 
 A `FixedColumnWidthTable` is a great way to organize this information neatly:
 
-```python3
+```python
 # snippet_10_03.ipynb
+from PIL import Image as PillowImage, ImageDraw
+
 from borb.pdf import (
     Document,
     FixedColumnWidthTable,
@@ -85,10 +89,12 @@ doc.append_page(page)
 
 layout: PageLayout = SingleColumnLayout(page)
 
-# add company logo
+# Draw a placeholder company logo.
+logo = PillowImage.new("RGB", (64, 64), "#145b73")
+ImageDraw.Draw(logo).text((13, 27), "ACME", fill="white")
 layout.append_layout_element(
     Image(
-        "https://raw.githubusercontent.com/jorisschellekens/borb/master/logo/borb_64.png",
+        logo,
         size=(64, 64),
     )
 )
@@ -112,14 +118,16 @@ PDF.write(what=doc, where_to="output.pdf")
 
 ```
 
-<a href="https://colab.research.google.com/github/jorisschellekens/borb-examples/blob/master/10/ipynb/snippet_10_03.ipynb" target="_parent"><img src="https://colab.research.google.com/assets/colab-badge.svg" alt="Open In Colab"/></a>
+[![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/borb-pdf/borb_examples/blob/master/10/ipynb/snippet_10_03.ipynb)
 
-![enter image description here](img/snippet_10_03.png)
+![Invoice logo and heading with date and address](img/snippet_10_03.png)
 
 The next section contains details about the recipient and shipping information. Again, a `FixedColumnWidthTable` simplifies the process by ensuring a well-aligned layout.
 
-```python3
+```python
 # snippet_10_04.ipynb
+from PIL import Image as PillowImage, ImageDraw
+
 from borb.pdf import (
     Document,
     FixedColumnWidthTable,
@@ -138,10 +146,12 @@ doc.append_page(page)
 
 layout: PageLayout = SingleColumnLayout(page)
 
-# add company logo
+# Draw a placeholder company logo.
+logo = PillowImage.new("RGB", (64, 64), "#145b73")
+ImageDraw.Draw(logo).text((13, 27), "ACME", fill="white")
 layout.append_layout_element(
     Image(
-        "https://raw.githubusercontent.com/jorisschellekens/borb/master/logo/borb_64.png",
+        logo,
         size=(64, 64),
     )
 )
@@ -180,15 +190,17 @@ PDF.write(what=doc, where_to="output.pdf")
 
 ```
 
-<a href="https://colab.research.google.com/github/jorisschellekens/borb-examples/blob/master/10/ipynb/snippet_10_04.ipynb" target="_parent"><img src="https://colab.research.google.com/assets/colab-badge.svg" alt="Open In Colab"/></a>
+[![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/borb-pdf/borb_examples/blob/master/10/ipynb/snippet_10_04.ipynb)
 
-![enter image description here](img/snippet_10_04.png)
+![Invoice heading with billing and shipping addresses](img/snippet_10_04.png)
 
-Next we're going to add the items, their price, quantity, and the total.
+Add the line items in a four-column table: description, unit price, quantity and line total.
 Again we're going to use a `FixedColumnWidthTable`:
 
-```python3
+```python
 # snippet_10_05.ipynb
+from PIL import Image as PillowImage, ImageDraw
+
 from borb.pdf import (
     Document,
     FixedColumnWidthTable,
@@ -207,10 +219,12 @@ doc.append_page(page)
 
 layout: PageLayout = SingleColumnLayout(page)
 
-# add company logo
+# Draw a placeholder company logo.
+logo = PillowImage.new("RGB", (64, 64), "#145b73")
+ImageDraw.Draw(logo).text((13, 27), "ACME", fill="white")
 layout.append_layout_element(
     Image(
-        "https://raw.githubusercontent.com/jorisschellekens/borb/master/logo/borb_64.png",
+        logo,
         size=(64, 64),
     )
 )
@@ -268,14 +282,16 @@ PDF.write(what=doc, where_to="output.pdf")
 
 ```
 
-<a href="https://colab.research.google.com/github/jorisschellekens/borb-examples/blob/master/10/ipynb/snippet_10_05.ipynb" target="_parent"><img src="https://colab.research.google.com/assets/colab-badge.svg" alt="Open In Colab"/></a>
+[![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/borb-pdf/borb_examples/blob/master/10/ipynb/snippet_10_05.ipynb)
 
-![enter image description here](img/snippet_10_05.png)
+![Invoice with two line items and their prices](img/snippet_10_05.png)
 
 Finally, we want to add the terms and conditions at the bottom of the invoice.
 
-```python3
+```python
 # snippet_10_06.ipynb
+from PIL import Image as PillowImage, ImageDraw
+
 from borb.pdf import (
     Document,
     FixedColumnWidthTable,
@@ -295,10 +311,12 @@ doc.append_page(page)
 
 layout: PageLayout = SingleColumnLayout(page)
 
-# add company logo
+# Draw a placeholder company logo.
+logo = PillowImage.new("RGB", (64, 64), "#145b73")
+ImageDraw.Draw(logo).text((13, 27), "ACME", fill="white")
 layout.append_layout_element(
     Image(
-        "https://raw.githubusercontent.com/jorisschellekens/borb/master/logo/borb_64.png",
+        logo,
         size=(64, 64),
     )
 )
@@ -355,16 +373,8 @@ layout.append_layout_element(
 # add terms and conditions
 layout.append_layout_element(
     Paragraph(
-        """
-Terms & Conditions: Payment is due within 30 days of the invoice date. 
-Late payments may be subject to a 5% monthly penalty. 
-All goods and services are provided "as is" without warranties, express or implied. 
-The seller is not responsible for any incidental, consequential, or imaginary damages arising from the use of purchased products. 
-Disputes must be submitted in writing within 10 business days. 
-By making payment, the buyer agrees to these terms, even if they haven't read them. 
-We reserve the right to change these terms at any time, retroactively or otherwise.
-                                      """,
-        horizontal_alignment=LayoutElement.HorizontalAlignment,
+        "Sample payment terms: Payment is due within 30 days of the invoice date.",
+        horizontal_alignment=LayoutElement.HorizontalAlignment.LEFT,
         vertical_alignment=LayoutElement.VerticalAlignment.BOTTOM,
     )
 )
@@ -373,15 +383,17 @@ PDF.write(what=doc, where_to="output.pdf")
 
 ```
 
-<a href="https://colab.research.google.com/github/jorisschellekens/borb-examples/blob/master/10/ipynb/snippet_10_06.ipynb" target="_parent"><img src="https://colab.research.google.com/assets/colab-badge.svg" alt="Open In Colab"/></a>
+[![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/borb-pdf/borb_examples/blob/master/10/ipynb/snippet_10_06.ipynb)
 
-![enter image description here](img/snippet_10_06.png)
+![Invoice with a sample payment term below the line items](img/snippet_10_06.png)
 
-As a finishing touch, we can now update the fonts, colors and backgrounds of some of the `LayoutElement` objects on the `Page`.
+Use type weight and background color to distinguish headings from the line items.
 That should really tie everything together:
 
-```python3
+```python
 # snippet_10_07.ipynb
+from PIL import Image as PillowImage, ImageDraw
+
 from borb.pdf import (
     Document,
     FixedColumnWidthTable,
@@ -404,10 +416,12 @@ doc.append_page(page)
 
 layout: PageLayout = SingleColumnLayout(page)
 
-# add company logo
+# Draw a placeholder company logo.
+logo = PillowImage.new("RGB", (64, 64), "#145b73")
+ImageDraw.Draw(logo).text((13, 27), "ACME", fill="white")
 layout.append_layout_element(
     Image(
-        "https://raw.githubusercontent.com/jorisschellekens/borb/master/logo/borb_64.png",
+        logo,
         size=(64, 64),
     )
 )
@@ -547,15 +561,7 @@ layout.append_layout_element(
 # add terms and conditions
 layout.append_layout_element(
     Paragraph(
-        """
-Terms & Conditions: Payment is due within 30 days of the invoice date. 
-Late payments may be subject to a 5% monthly penalty. 
-All goods and services are provided "as is" without warranties, express or implied. 
-The seller is not responsible for any incidental, consequential, or imaginary damages arising from the use of purchased products. 
-Disputes must be submitted in writing within 10 business days. 
-By making payment, the buyer agrees to these terms, even if they haven't read them. 
-We reserve the right to change these terms at any time, retroactively or otherwise.
-                                      """,
+        "Sample payment terms: Payment is due within 30 days of the invoice date.",
         font_size=5,
         font_color=X11Color.LIGHT_GRAY,
         text_alignment=LayoutElement.TextAlignment.JUSTIFIED,
@@ -568,18 +574,18 @@ PDF.write(what=doc, where_to="output.pdf")
 
 ```
 
-<a href="https://colab.research.google.com/github/jorisschellekens/borb-examples/blob/master/10/ipynb/snippet_10_07.ipynb" target="_parent"><img src="https://colab.research.google.com/assets/colab-badge.svg" alt="Open In Colab"/></a>
+[![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/borb-pdf/borb_examples/blob/master/10/ipynb/snippet_10_07.ipynb)
 
-![enter image description here](img/snippet_10_07.png)
+![Finished invoice with styled table headings](img/snippet_10_07.png)
 
 ## 10.1 Creating a patient intake document
 
 This example is going to focus heavily on `FormField` objects, and `Table` objects.
-Similar to what we've done before in the invoice example, we're going to start with the hello-world template:
+Start with a blank page. The next steps add a title, form fields and a table for emergency contacts. Use this as a form example, not as a ready-to-deploy medical intake process.
 
-```python3
+```python
 # snippet_10_08.ipynb
-from borb.pdf import Document, PageLayout, SingleColumnLayout, PDF
+from borb.pdf import Document, Page, PageLayout, PDF, SingleColumnLayout
 
 doc: Document = Document()
 
@@ -591,11 +597,13 @@ layout: PageLayout = SingleColumnLayout(page)
 PDF.write(what=doc, where_to='output.pdf')
 ```
 
-![enter image description here](img/snippet_10_08.png)
+[![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/borb-pdf/borb_examples/blob/master/10/ipynb/snippet_10_08.ipynb)
 
-First we're going to add a title:
+![Empty A4 patient intake page](img/snippet_10_08.png)
 
-```python3
+Add a title to identify the form:
+
+```python
 # snippet_10_09.ipynb
 from borb.pdf import (
     Document,
@@ -634,11 +642,13 @@ PDF.write(what=doc, where_to="output.pdf")
 
 ```
 
-![enter image description here](img/snippet_10_09.png)
+[![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/borb-pdf/borb_examples/blob/master/10/ipynb/snippet_10_09.ipynb)
 
-And as a next step, we're going to add some basic questions to our form:
+![Patient intake form title on a red banner](img/snippet_10_09.png)
 
-```python3
+Use text boxes for names and dropdowns for a fixed set of choices:
+
+```python
 # snippet_10_10.ipynb
 from borb.pdf import (
     Document,
@@ -699,11 +709,13 @@ PDF.write(what=doc, where_to="output.pdf")
 
 ```
 
-![enter image description here](img/snippet_10_10.png)
+[![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/borb-pdf/borb_examples/blob/master/10/ipynb/snippet_10_10.ipynb)
 
-Next, we're going to add some questions related to insurance information:
+![Intake form with name and measurement fields](img/snippet_10_10.png)
 
-```python3
+Separate the insurance questions from the first group with a horizontal line:
+
+```python
 # snippet_10_11.ipynb
 from borb.pdf import (
     Document,
@@ -784,11 +796,13 @@ PDF.write(what=doc, where_to="output.pdf")
 
 ```
 
-![enter image description here](img/snippet_10_11.png)
+[![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/borb-pdf/borb_examples/blob/master/10/ipynb/snippet_10_11.ipynb)
 
-And lastly, we're adding some fields to allow users to fill in their emergency contact details:
+![Intake form with insurance details](img/snippet_10_11.png)
 
-```python3
+Add the emergency contacts table. Open the PDF in a form-capable viewer to try the fields.
+
+```python
 # snippet_10_12.ipynb
 from borb.pdf import (
     CheckBox,
@@ -912,554 +926,99 @@ PDF.write(what=doc, where_to="output.pdf")
 
 ```
 
-![enter image description here](img/snippet_10_12.png)
+[![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/borb-pdf/borb_examples/blob/master/10/ipynb/snippet_10_12.ipynb)
+
+![Intake form with a table for emergency contacts](img/snippet_10_12.png)
 
 ## 10.2 Creating a train ticket
 
-I'm going to base myself of the train tickets you can find in Belgium.
-I did a quick google search for "NMBS ticket" and found a good reference image.
+Give the ticket a custom page size, then use a two-column table for labels and values. The QR code encodes only the example's ticket ID and doesn't verify a booking. Install `borb[image]` for QR generation.
 
-One of the first things we need to do is set up a blank page.
-We're going to have to change the size however, since tickets are not printed on standard A4 paper.
-
-```python3
+```python
+# snippet_10_13.ipynb
 from borb.pdf import (
-    Document,
-    Page,
-    PDF,
-)	
-# new document
-document: Document = Document()
+    Document, FixedColumnWidthTable, HexColor, Page, Paragraph, PDF,
+    QRCode, SingleColumnLayout, Standard14Fonts,
+)
 
-# add empty page
-page: Page = Page(height_in_points=430, width_in_points=760)
+document = Document()
+page = Page(width_in_points=420, height_in_points=300)
 document.append_page(page)
+layout = SingleColumnLayout(
+    page, margin_bottom=18, margin_left=20, margin_right=20, margin_top=18
+)
+bold = Standard14Fonts.get("Helvetica-Bold")
+blue = HexColor("#145B73")
+ticket_id = "DEMO-TRAIN-014"
 
-# write
-PDF.write(what=document, where_to="output.pdf")
+layout.append_layout_element(
+    Paragraph("Coastal Rail | Sample ticket", font=bold, font_size=21, font_color=blue)
+)
+layout.append_layout_element(Paragraph("SAMPLE ONLY. Not valid for travel."))
 
+details = FixedColumnWidthTable(number_of_rows=4, number_of_columns=2)
+for label, value in [
+    ("From", "Harbor Central"),
+    ("To", "Dune Bay"),
+    ("Departure", "14 June 2027, 09:20"),
+    ("Seat", "Coach B, 12A"),
+]:
+    details.append_layout_element(Paragraph(label, font=bold))
+    details.append_layout_element(Paragraph(value))
+layout.append_layout_element(details.no_borders())
+layout.append_layout_element(QRCode(qr_code_data=ticket_id, size=(54, 54)))
+layout.append_layout_element(Paragraph(ticket_id, font_size=9))
+
+PDF.write(what=document, where_to="sample-train-ticket.pdf")
 ```
 
-We could use `SingleColumnLayout` to add all the content.
-However `SingleColumnLayout` uses a margin of 10% of the width/height of the page.
-Here, our margins are a lot smaller.
-So we manually need to update those:
+[![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/borb-pdf/borb_examples/blob/master/10/ipynb/snippet_10_13.ipynb)
 
-```python3
-from borb.pdf import (
-    Document,
-    FixedColumnWidthTable,
-    HexColor,
-    Image,
-    LayoutElement,
-    Page,
-    PageLayout,
-    Paragraph,
-    PDF,
-    SingleColumnLayout,
-    Standard14Fonts,
-    Table,
-)	
-from borb.pdf.layout_element.space.space import Space
-
-# new document
-document: Document = Document()
-
-# add empty page
-page: Page = Page(height_in_points=430, width_in_points=760)
-document.append_page(page)
-
-# set PageLayout
-layout: PageLayout = SingleColumnLayout(page)
-layout._MultiColumnLayout__page_margin_left = 10
-layout._MultiColumnLayout__page_margin_right = 10
-layout._MultiColumnLayout__page_margin_top = 10
-layout._MultiColumnLayout__page_margin_bottom = 10
-layout._MultiColumnLayout__column_widths = [740]
-
-# write
-PDF.write(what=document, where_to="output.pdf")
-
-```
-
-With that out of the way, we can add our content.
-Like before, we're going to use tables to handle everything.
-
-```python3
-from borb.pdf import (
-    Document,
-    FixedColumnWidthTable,
-    HexColor,
-    Image,
-    LayoutElement,
-    Page,
-    PageLayout,
-    Paragraph,
-    PDF,
-    SingleColumnLayout,
-    Standard14Fonts,
-    Table,
-)	
-from borb.pdf.layout_element.space.space import Space
-
-# new document
-document: Document = Document()
-
-# add empty page
-page: Page = Page(height_in_points=430, width_in_points=760)
-document.append_page(page)
-
-# set PageLayout
-layout: PageLayout = SingleColumnLayout(page)
-layout._MultiColumnLayout__page_margin_left = 10
-layout._MultiColumnLayout__page_margin_right = 10
-layout._MultiColumnLayout__page_margin_top = 10
-layout._MultiColumnLayout__page_margin_bottom = 10
-layout._MultiColumnLayout__column_widths = [740]
-
-# add ticket details
-layout.append_layout_element(
-    FixedColumnWidthTable(number_of_rows=4, number_of_columns=2)
-    .append_layout_element(Paragraph("STANDAARDBILJET"))
-    .append_layout_element(
-        Paragraph(
-            "07/03/2025 10:07",
-            horizontal_alignment=LayoutElement.HorizontalAlignment.RIGHT,
-        )
-    )
-    .append_layout_element(Paragraph("GELDIG VOOR EEN REIS"))
-    .append_layout_element(
-        Paragraph("000", horizontal_alignment=LayoutElement.HorizontalAlignment.RIGHT)
-    )
-    .append_layout_element(Paragraph("ENKEL"))
-    .append_layout_element(
-        Paragraph(
-            "848400026323", horizontal_alignment=LayoutElement.HorizontalAlignment.RIGHT
-        )
-    )
-    .append_layout_element(Paragraph("2e klas"))
-    .append_layout_element(
-        Paragraph(
-            "ERPE-MERE", horizontal_alignment=LayoutElement.HorizontalAlignment.RIGHT
-        )
-    )
-    .no_borders()
-)
-
-# write
-PDF.write(what=document, where_to="output.pdf")
-
-```
-
-Next up we want to add the trip details.
-But on the real ticket there seems to be a gap between the ticket details and the trip details.
-To mimic that gap, we can add a `Space`.
-
-```python3
-from borb.pdf import (
-    Document,
-    FixedColumnWidthTable,
-    HexColor,
-    Image,
-    LayoutElement,
-    Page,
-    PageLayout,
-    Paragraph,
-    PDF,
-    SingleColumnLayout,
-    Standard14Fonts,
-    Table,
-)	
-from borb.pdf.layout_element.space.space import Space
-
-# new document
-document: Document = Document()
-
-# add empty page
-page: Page = Page(height_in_points=430, width_in_points=760)
-document.append_page(page)
-
-# set PageLayout
-layout: PageLayout = SingleColumnLayout(page)
-layout._MultiColumnLayout__page_margin_left = 10
-layout._MultiColumnLayout__page_margin_right = 10
-layout._MultiColumnLayout__page_margin_top = 10
-layout._MultiColumnLayout__page_margin_bottom = 10
-layout._MultiColumnLayout__column_widths = [740]
-
-# add ticket details
-layout.append_layout_element(
-    FixedColumnWidthTable(number_of_rows=4, number_of_columns=2)
-    .append_layout_element(Paragraph("STANDAARDBILJET"))
-    .append_layout_element(
-        Paragraph(
-            "07/03/2025 10:07",
-            horizontal_alignment=LayoutElement.HorizontalAlignment.RIGHT,
-        )
-    )
-    .append_layout_element(Paragraph("GELDIG VOOR EEN REIS"))
-    .append_layout_element(
-        Paragraph("000", horizontal_alignment=LayoutElement.HorizontalAlignment.RIGHT)
-    )
-    .append_layout_element(Paragraph("ENKEL"))
-    .append_layout_element(
-        Paragraph(
-            "848400026323", horizontal_alignment=LayoutElement.HorizontalAlignment.RIGHT
-        )
-    )
-    .append_layout_element(Paragraph("2e klas"))
-    .append_layout_element(
-        Paragraph(
-            "ERPE-MERE", horizontal_alignment=LayoutElement.HorizontalAlignment.RIGHT
-        )
-    )
-    .no_borders()
-)
-
-# add space
-layout.append_layout_element(Space(size=(10, 10)))
-
-# write
-PDF.write(what=document, where_to="output.pdf")
-
-```
-
-Now we can add our trip details.
-On a real ticket, there is a barcode to encode ticket information.
-We're going to create that barcode first:
-
-```python3
-import pdf417gen as pdf417
-def get_ticket_info_barcode():
-    codes = pdf417.encode('Lorem Ipsum Dolor Sit Amet', columns=5)
-    return pdf417.render_image(codes, scale=1)
-```
-
-And now we can finish our ticket details:
-
-```python3
-from borb.pdf import (
-    Document,
-    FixedColumnWidthTable,
-    HexColor,
-    Image,
-    LayoutElement,
-    Page,
-    PageLayout,
-    Paragraph,
-    PDF,
-    SingleColumnLayout,
-    Standard14Fonts,
-    Table,
-)	
-from borb.pdf.layout_element.space.space import Space
-
-# new document
-document: Document = Document()
-
-# add empty page
-page: Page = Page(height_in_points=430, width_in_points=760)
-document.append_page(page)
-
-# set PageLayout
-layout: PageLayout = SingleColumnLayout(page)
-layout._MultiColumnLayout__page_margin_left = 10
-layout._MultiColumnLayout__page_margin_right = 10
-layout._MultiColumnLayout__page_margin_top = 10
-layout._MultiColumnLayout__page_margin_bottom = 10
-layout._MultiColumnLayout__column_widths = [740]
-
-# add ticket details
-layout.append_layout_element(
-    FixedColumnWidthTable(number_of_rows=4, number_of_columns=2)
-    .append_layout_element(Paragraph("STANDAARDBILJET"))
-    .append_layout_element(
-        Paragraph(
-            "07/03/2025 10:07",
-            horizontal_alignment=LayoutElement.HorizontalAlignment.RIGHT,
-        )
-    )
-    .append_layout_element(Paragraph("GELDIG VOOR EEN REIS"))
-    .append_layout_element(
-        Paragraph("000", horizontal_alignment=LayoutElement.HorizontalAlignment.RIGHT)
-    )
-    .append_layout_element(Paragraph("ENKEL"))
-    .append_layout_element(
-        Paragraph(
-            "848400026323", horizontal_alignment=LayoutElement.HorizontalAlignment.RIGHT
-        )
-    )
-    .append_layout_element(Paragraph("2e klas"))
-    .append_layout_element(
-        Paragraph(
-            "ERPE-MERE", horizontal_alignment=LayoutElement.HorizontalAlignment.RIGHT
-        )
-    )
-    .no_borders()
-)
-
-# add space
-layout.append_layout_element(Space(size=(10, 10)))
-
-# add trip details
-layout.append_layout_element(
-    FixedColumnWidthTable(number_of_rows=4, number_of_columns=2)
-    .append_layout_element(Paragraph("Van: ERPE-MERE", font_size=20))
-    .append_layout_element(
-        Table.TableCell(
-            Image(get_ticket_info_barcode(), size=(200, 100), horizontal_alignment=LayoutElement.HorizontalAlignment.RIGHT),
-            row_span=4,
-            padding_bottom=5,
-            padding_top=5,
-            padding_left=5,
-            padding_right=5,
-        )
-    )
-    .append_layout_element(Paragraph("Naar: ZONE AALST", font_size=20))
-    .append_layout_element(Space(size=(10, 10)))
-    .append_layout_element(Paragraph("Op: 07/03/2025"))
-    .no_borders()
-)
-
-# write
-PDF.write(what=document, where_to="output.pdf")
-
-```
-
-Then we can add the logo of the railroad company:
-
-```python3
-from borb.pdf import (
-    Document,
-    FixedColumnWidthTable,
-    HexColor,
-    Image,
-    LayoutElement,
-    Page,
-    PageLayout,
-    Paragraph,
-    PDF,
-    SingleColumnLayout,
-    Standard14Fonts,
-    Table,
-)	
-from borb.pdf.layout_element.space.space import Space
-
-# new document
-document: Document = Document()
-
-# add empty page
-page: Page = Page(height_in_points=430, width_in_points=760)
-document.append_page(page)
-
-# set PageLayout
-layout: PageLayout = SingleColumnLayout(page)
-layout._MultiColumnLayout__page_margin_left = 10
-layout._MultiColumnLayout__page_margin_right = 10
-layout._MultiColumnLayout__page_margin_top = 10
-layout._MultiColumnLayout__page_margin_bottom = 10
-layout._MultiColumnLayout__column_widths = [740]
-
-# add ticket details
-layout.append_layout_element(
-    FixedColumnWidthTable(number_of_rows=4, number_of_columns=2)
-    .append_layout_element(Paragraph("STANDAARDBILJET"))
-    .append_layout_element(
-        Paragraph(
-            "07/03/2025 10:07",
-            horizontal_alignment=LayoutElement.HorizontalAlignment.RIGHT,
-        )
-    )
-    .append_layout_element(Paragraph("GELDIG VOOR EEN REIS"))
-    .append_layout_element(
-        Paragraph("000", horizontal_alignment=LayoutElement.HorizontalAlignment.RIGHT)
-    )
-    .append_layout_element(Paragraph("ENKEL"))
-    .append_layout_element(
-        Paragraph(
-            "848400026323", horizontal_alignment=LayoutElement.HorizontalAlignment.RIGHT
-        )
-    )
-    .append_layout_element(Paragraph("2e klas"))
-    .append_layout_element(
-        Paragraph(
-            "ERPE-MERE", horizontal_alignment=LayoutElement.HorizontalAlignment.RIGHT
-        )
-    )
-    .no_borders()
-)
-
-# add space
-layout.append_layout_element(Space(size=(10, 10)))
-
-# add trip details
-layout.append_layout_element(
-    FixedColumnWidthTable(number_of_rows=4, number_of_columns=2)
-    .append_layout_element(Paragraph("Van: ERPE-MERE", font_size=20))
-    .append_layout_element(
-        Table.TableCell(
-            Image(image, size=(200, 100), horizontal_alignment=LayoutElement.HorizontalAlignment.RIGHT),
-            row_span=4,
-            padding_bottom=5,
-            padding_top=5,
-            padding_left=5,
-            padding_right=5,
-        )
-    )
-    .append_layout_element(Paragraph("Naar: ZONE AALST", font_size=20))
-    .append_layout_element(Space(size=(10, 10)))
-    .append_layout_element(Paragraph("Op: 07/03/2025"))
-    .no_borders()
-)
-
-# add logo
-layout.append_layout_element(
-    Image(
-        "https://th.bing.com/th/id/OIP.Uptal72NGliWdMjtsF-zdQHaFF?rs=1&pid=ImgDetMain",
-        size=(240, 120),
-        horizontal_alignment=LayoutElement.HorizontalAlignment.RIGHT,
-    )
-)
-
-# write
-PDF.write(what=document, where_to="output.pdf")
-
-```
-
-And finally the data in the footer.
-For this I opted to add a blue backgrround.
-
-```python3
-from borb.pdf import (
-    Document,
-    FixedColumnWidthTable,
-    HexColor,
-    Image,
-    LayoutElement,
-    Page,
-    PageLayout,
-    Paragraph,
-    PDF,
-    SingleColumnLayout,
-    Standard14Fonts,
-    Table,
-)	
-from borb.pdf.layout_element.space.space import Space
-
-# new document
-document: Document = Document()
-
-# add empty page
-page: Page = Page(height_in_points=430, width_in_points=760)
-document.append_page(page)
-
-# set PageLayout
-layout: PageLayout = SingleColumnLayout(page)
-layout._MultiColumnLayout__page_margin_left = 10
-layout._MultiColumnLayout__page_margin_right = 10
-layout._MultiColumnLayout__page_margin_top = 10
-layout._MultiColumnLayout__page_margin_bottom = 10
-layout._MultiColumnLayout__column_widths = [740]
-
-# add ticket details
-layout.append_layout_element(
-    FixedColumnWidthTable(number_of_rows=4, number_of_columns=2)
-    .append_layout_element(Paragraph("STANDAARDBILJET"))
-    .append_layout_element(
-        Paragraph(
-            "07/03/2025 10:07",
-            horizontal_alignment=LayoutElement.HorizontalAlignment.RIGHT,
-        )
-    )
-    .append_layout_element(Paragraph("GELDIG VOOR EEN REIS"))
-    .append_layout_element(
-        Paragraph("000", horizontal_alignment=LayoutElement.HorizontalAlignment.RIGHT)
-    )
-    .append_layout_element(Paragraph("ENKEL"))
-    .append_layout_element(
-        Paragraph(
-            "848400026323", horizontal_alignment=LayoutElement.HorizontalAlignment.RIGHT
-        )
-    )
-    .append_layout_element(Paragraph("2e klas"))
-    .append_layout_element(
-        Paragraph(
-            "ERPE-MERE", horizontal_alignment=LayoutElement.HorizontalAlignment.RIGHT
-        )
-    )
-    .no_borders()
-)
-
-# add space
-layout.append_layout_element(Space(size=(10, 10)))
-
-# add trip details
-layout.append_layout_element(
-    FixedColumnWidthTable(number_of_rows=4, number_of_columns=2)
-    .append_layout_element(Paragraph("Van: ERPE-MERE", font_size=20))
-    .append_layout_element(
-        Table.TableCell(
-            Image(image, size=(200, 100), horizontal_alignment=LayoutElement.HorizontalAlignment.RIGHT),
-            row_span=4,
-            padding_bottom=5,
-            padding_top=5,
-            padding_left=5,
-            padding_right=5,
-        )
-    )
-    .append_layout_element(Paragraph("Naar: ZONE AALST", font_size=20))
-    .append_layout_element(Space(size=(10, 10)))
-    .append_layout_element(Paragraph("Op: 07/03/2025"))
-    .no_borders()
-)
-
-# add logo
-layout.append_layout_element(
-    Image(
-        "https://th.bing.com/th/id/OIP.Uptal72NGliWdMjtsF-zdQHaFF?rs=1&pid=ImgDetMain",
-        size=(240, 120),
-        horizontal_alignment=LayoutElement.HorizontalAlignment.RIGHT,
-    )
-)
-
-# add footer
-layout.append_layout_element(
-    FixedColumnWidthTable(
-        number_of_rows=2,
-        number_of_columns=2,
-        column_widths=[90, 10],
-        vertical_alignment=LayoutElement.VerticalAlignment.BOTTOM,
-        background_color=HexColor("#006AB3"),
-    )
-    .append_layout_element(
-        Paragraph("Red. 00 %", 
-                  font_color=HexColor("#ffffff"),
-                  font=Standard14Fonts.get("Helvetica-Bold"))
-    )
-    .append_layout_element(
-        Table.TableCell(
-            Paragraph(
-                "2.00 EUR", horizontal_alignment=LayoutElement.HorizontalAlignment.RIGHT,
-                font_color=HexColor("#ffffff"),
-            ),
-            row_span=2,
-        )
-    )
-    .append_layout_element(
-        Paragraph(
-            "De vervoersvoorwaarden van NMBS zijn van toepassing. Info op www.nmbs.be.",
-                            font_color=HexColor("#ffffff"),
-          padding_bottom=3,
-        )
-    )
-    .no_borders()
-)
-
-# write
-PDF.write(what=document, where_to="output.pdf")
-
-```
+![Fictional train ticket with route, departure, seat and QR code](img/snippet_10_13.png)
 
 ## 10.3 Creating a movie ticket
 
+Reuse the small-page layout, but make the title, screening time and seat easy to find at a glance. This example uses only text, borders and colors, so it needs no image package.
 
+```python
+# snippet_10_14.ipynb
+from borb.pdf import (
+    Document, FixedColumnWidthTable, HexColor, Page, Paragraph, PDF,
+    SingleColumnLayout, Standard14Fonts,
+)
+
+document = Document()
+page = Page(width_in_points=420, height_in_points=200)
+document.append_page(page)
+layout = SingleColumnLayout(
+    page, margin_bottom=18, margin_left=20, margin_right=20, margin_top=18
+)
+bold = Standard14Fonts.get("Helvetica-Bold")
+layout.append_layout_element(
+    Paragraph(
+        "The Lighthouse | Sample ticket",
+        font=bold,
+        font_size=22,
+        font_color=HexColor("#FFFFFF"),
+        background_color=HexColor("#263A5C"),
+        padding_bottom=8,
+        padding_left=10,
+        padding_top=8,
+    )
+)
+layout.append_layout_element(Paragraph("Harbor Cinema · 14 June 2027 · 19:30"))
+
+details = FixedColumnWidthTable(number_of_rows=2, number_of_columns=2)
+details.append_layout_element(Paragraph("Screen", font=bold))
+details.append_layout_element(Paragraph("Seat", font=bold))
+details.append_layout_element(Paragraph("2", font_size=18))
+details.append_layout_element(Paragraph("F12", font_size=18))
+layout.append_layout_element(details.no_borders())
+
+layout.append_layout_element(Paragraph("SAMPLE ONLY. Not valid for admission."))
+PDF.write(what=document, where_to="sample-movie-ticket.pdf")
+```
+
+[![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/borb-pdf/borb_examples/blob/master/10/ipynb/snippet_10_14.ipynb)
+
+![Fictional movie ticket with a dark title banner and the screen and seat](img/snippet_10_14.png)

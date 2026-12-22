@@ -1,6 +1,6 @@
 # 5. Working with Forms
 
-![enter image description here](img/undraw_fill_forms.png)
+![](img/undraw_fill_forms.png)
 
 Forms are an essential part of document generation, allowing users to input data and interact with PDF documents dynamically. This guide explores the `FormField` class hierarchy, different types of form elements, and how to handle user input effectively.
 
@@ -12,8 +12,9 @@ The `FormField` class hierarchy represents the different form elements available
 graph TD
     LayoutElement
     FormField --> LayoutElement
+    TextBox --> FormField
     TextArea --> FormField
-    RadioButton --> FormField
+    CheckBox --> FormField
     DropDownList --> FormField
     CountryDropDownList --> DropDownList
     GenderDropDownList --> DropDownList
@@ -26,15 +27,14 @@ graph TD
 
     %% Assign classes
     class LayoutElement highlight;
-    class FormField,TextArea,RadioButton,DropDownList,CountryDropDownList,GenderDropDownList,Button,JavascriptButton gray;
+    class FormField,TextBox,TextArea,CheckBox,DropDownList,CountryDropDownList,GenderDropDownList,Button,JavascriptButton gray;
 ```
 
-At the top level, `FormField` inherits from `LayoutElement`, meaning that all form elements are types of layout components. Various specialized elements extend `FormField`, including `TextArea`, `RadioButton`, and `DropDownList`. The `DropDownList` itself has further specialized versions, such as `CountryDropDownList` and `GenderDropDownList`. Similarly, `Button` has a specialized variant, `JavascriptButton`.
+At the top level, `FormField` inherits from `LayoutElement`, meaning that all form elements are types of layout components. Various specialized elements extend `FormField`, including `TextBox`, `TextArea`, `CheckBox`, and `DropDownList`. The `DropDownList` itself has further specialized versions, such as `CountryDropDownList` and `GenderDropDownList`. Similarly, `Button` has a specialized variant, `JavascriptButton`.
 
 ## 5.2 Getting user input with `TextBox`
 
-The `TextField` class provides a simple text input field where users can enter single-line text data in a PDF document. This element is commonly used for capturing names, email addresses, or short answers. When working with `TextField`, you can specify attributes like placeholder text, default values, and validation rules.
-
+Use `TextBox` for a single line of input, such as a name. Give it a stable `field_name` when you need to identify the response later.
 
 ```python
 # snippet_05_01.ipynb
@@ -51,21 +51,20 @@ d.append_page(p)
 l: PageLayout = SingleColumnLayout(p)
 
 # Add a Paragraph
-l.append_layout_element(TextBox())
+l.append_layout_element(TextBox(field_name="name"))
 
 # Write the PDF
 PDF.write(what=d, where_to="output.pdf")
 
 ```
 
-<a href="https://colab.research.google.com/github/jorisschellekens/borb-examples/blob/master/05/ipynb/snippet_05_01.ipynb" target="_parent"><img src="https://colab.research.google.com/assets/colab-badge.svg" alt="Open In Colab"/></a>
+<a href="https://colab.research.google.com/github/borb-pdf/borb_examples/blob/master/05/ipynb/snippet_05_01.ipynb" target="_parent"><img src="https://colab.research.google.com/assets/colab-badge.svg" alt="Open in Colab"/></a>
 
-![enter image description here](img/snippet_05_01.png)
+![Single-line text box](img/snippet_05_01.png)
 
 ## 5.3 Getting user input with `TextArea`
 
-Unlike `TextField`, the `TextArea` class is designed for multi-line input, making it ideal for comments, descriptions, or messages in a PDF form. It allows for a larger amount of text input and can be resized by the user depending on the implementation. Developers can configure settings such as row and column sizes, default text, and character limits.
-
+Use `TextArea` for multiline input, such as comments. Set `number_of_lines` to control how much room the field takes on the page.
 
 ```python
 # snippet_05_02.ipynb
@@ -82,16 +81,16 @@ d.append_page(p)
 l: PageLayout = SingleColumnLayout(p)
 
 # Add a Paragraph
-l.append_layout_element(TextArea())
+l.append_layout_element(TextArea(field_name="comments", number_of_lines=5))
 
 # Write the PDF
 PDF.write(what=d, where_to="output.pdf")
 
 ```
 
-<a href="https://colab.research.google.com/github/jorisschellekens/borb-examples/blob/master/05/ipynb/snippet_05_02.ipynb" target="_parent"><img src="https://colab.research.google.com/assets/colab-badge.svg" alt="Open In Colab"/></a>
+<a href="https://colab.research.google.com/github/borb-pdf/borb_examples/blob/master/05/ipynb/snippet_05_02.ipynb" target="_parent"><img src="https://colab.research.google.com/assets/colab-badge.svg" alt="Open in Colab"/></a>
 
-![enter image description here](img/snippet_05_02.png)
+![Multiline text area](img/snippet_05_02.png)
 
 ## 5.4 Getting user input with `DropDownList`
 
@@ -118,9 +117,9 @@ PDF.write(what=d, where_to="output.pdf")
 
 ```
 
-<a href="https://colab.research.google.com/github/jorisschellekens/borb-examples/blob/master/05/ipynb/snippet_05_03.ipynb" target="_parent"><img src="https://colab.research.google.com/assets/colab-badge.svg" alt="Open In Colab"/></a>
+<a href="https://colab.research.google.com/github/borb-pdf/borb_examples/blob/master/05/ipynb/snippet_05_03.ipynb" target="_parent"><img src="https://colab.research.google.com/assets/colab-badge.svg" alt="Open in Colab"/></a>
 
-![enter image description here](img/snippet_05_03.png)
+![Dropdown with a list of choices](img/snippet_05_03.png)
 
 ## 5.5 Using a pre-filled `DropDownList`
 
@@ -152,9 +151,9 @@ PDF.write(what=d, where_to="output.pdf")
 
 ```
 
-<a href="https://colab.research.google.com/github/jorisschellekens/borb-examples/blob/master/05/ipynb/snippet_05_04.ipynb" target="_parent"><img src="https://colab.research.google.com/assets/colab-badge.svg" alt="Open In Colab"/></a>
+<a href="https://colab.research.google.com/github/borb-pdf/borb_examples/blob/master/05/ipynb/snippet_05_04.ipynb" target="_parent"><img src="https://colab.research.google.com/assets/colab-badge.svg" alt="Open in Colab"/></a>
 
-![enter image description here](img/snippet_05_04.png)
+![Country dropdown](img/snippet_05_04.png)
 
 ### 5.5.2 Using `GenderDropDownList`
 
@@ -182,13 +181,13 @@ PDF.write(what=d, where_to="output.pdf")
 
 ```
 
-<a href="https://colab.research.google.com/github/jorisschellekens/borb-examples/blob/master/05/ipynb/snippet_05_05.ipynb" target="_parent"><img src="https://colab.research.google.com/assets/colab-badge.svg" alt="Open In Colab"/></a>
+<a href="https://colab.research.google.com/github/borb-pdf/borb_examples/blob/master/05/ipynb/snippet_05_05.ipynb" target="_parent"><img src="https://colab.research.google.com/assets/colab-badge.svg" alt="Open in Colab"/></a>
 
-![enter image description here](img/snippet_05_05.png)
+![Gender dropdown](img/snippet_05_05.png)
 
 ## 5.6 Adding a `Button`
 
-The `Button` class is used to trigger actions in a PDF form, such as submitting data, resetting fields, or executing a script within the document. Buttons can be labeled with text, icons, or both, and they can be styled to match the document's design.
+A `Button` displays a clickable label. It does not submit or reset a form by itself; the next example attaches an action.
 
 ```python
 # snippet_05_06.ipynb
@@ -212,16 +211,13 @@ PDF.write(what=d, where_to="output.pdf")
 
 ```
 
-<a href="https://colab.research.google.com/github/jorisschellekens/borb-examples/blob/master/05/ipynb/snippet_05_06.ipynb" target="_parent"><img src="https://colab.research.google.com/assets/colab-badge.svg" alt="Open In Colab"/></a>
+<a href="https://colab.research.google.com/github/borb-pdf/borb_examples/blob/master/05/ipynb/snippet_05_06.ipynb" target="_parent"><img src="https://colab.research.google.com/assets/colab-badge.svg" alt="Open in Colab"/></a>
 
-![enter image description here](img/snippet_05_06.png)
+![Labeled button](img/snippet_05_06.png)
 
 ## 5.7 Adding a `JavascriptButton`
 
-The `JavascriptButton` extends the `Button` class and provides additional functionality through JavaScript within the PDF. This is useful for cases where interactive or dynamic behavior is needed, such as validating form input before submission, showing/hiding elements, or executing API calls within the document. Developers can attach JavaScript event handlers to enhance user interaction within the PDF.
-
-By understanding these components and their hierarchy, developers can efficiently build and customize PDF forms to improve user experience and data collection.
-
+`JavascriptButton` takes both a label and the JavaScript to run when clicked. This example shows a local alert; it sends no data. Test it in a PDF viewer that supports document JavaScript. Some browser and mobile viewers ignore the action.
 
 ```python
 # snippet_05_07.ipynb
@@ -238,18 +234,20 @@ d.append_page(p)
 l: PageLayout = SingleColumnLayout(p)
 
 # Add a Paragraph
-l.append_layout_element(JavascriptButton(text='Lorem'))
+l.append_layout_element(JavascriptButton(javascript='app.alert("Hello from borb!")', text="Show message"))
 
 # Write the PDF
 PDF.write(what=d, where_to="output.pdf")
 
 ```
 
-<a href="https://colab.research.google.com/github/jorisschellekens/borb-examples/blob/master/05/ipynb/snippet_05_07.ipynb" target="_parent"><img src="https://colab.research.google.com/assets/colab-badge.svg" alt="Open In Colab"/></a>
+<a href="https://colab.research.google.com/github/borb-pdf/borb_examples/blob/master/05/ipynb/snippet_05_07.ipynb" target="_parent"><img src="https://colab.research.google.com/assets/colab-badge.svg" alt="Open in Colab"/></a>
 
-![enter image description here](img/snippet_05_07.png)
+![PDF button labeled Show message](img/snippet_05_07.png)
 
 ## 5.8 Adding a `CheckBox`
+
+Use a `CheckBox` for an independent yes/no choice. Open the saved file in a viewer with PDF form support and click the box to try it.
 
 ```python
 # snippet_05_08.ipynb
@@ -273,33 +271,33 @@ PDF.write(what=d, where_to="output.pdf")
 
 ```
 
-<a href="https://colab.research.google.com/github/jorisschellekens/borb-examples/blob/master/05/ipynb/snippet_05_08.ipynb" target="_parent"><img src="https://colab.research.google.com/assets/colab-badge.svg" alt="Open In Colab"/></a>
+<a href="https://colab.research.google.com/github/borb-pdf/borb_examples/blob/master/05/ipynb/snippet_05_08.ipynb" target="_parent"><img src="https://colab.research.google.com/assets/colab-badge.svg" alt="Open in Colab"/></a>
 
-![enter image description here](img/snippet_05_08.png)
+![Checkbox](img/snippet_05_08.png)
 
 ---
 
-## 5.9 Section Recap:  
+## 5.9 Section Recap:
 
-- **`FormField` Class Hierarchy**:  
-  - Inherits from `LayoutElement`, making form elements part of the layout system.  
-  - Subclasses: `TextArea`, `RadioButton`, `DropDownList`, `Button`, and `JavascriptButton`.  
-  - Specialized dropdowns: `CountryDropDownList` and `GenderDropDownList`.  
+- **`FormField` Class Hierarchy**:
+  - Inherits from `LayoutElement`, making form elements part of the layout system.
+  - Subclasses: `TextBox`, `TextArea`, `CheckBox`, `DropDownList`, and `Button`.
+  - Specialized dropdowns: `CountryDropDownList` and `GenderDropDownList`.
 
-- **Getting User Input**:  
-  - **`TextBox`**: Captures single-line text input (e.g., names, emails).  
-  - **`TextArea`**: Supports multi-line input for comments or messages.  
+- **Getting User Input**:
+  - **`TextBox`**: Captures single-line text input (e.g., names, emails).
+  - **`TextArea`**: Supports multi-line input for comments or messages.
 
-- **Dropdown Lists**:  
-  - **`DropDownList`**: Provides a selection from predefined values.  
-  - **`CountryDropDownList`**: Pre-filled dropdown with country options.  
-  - **`GenderDropDownList`**: Pre-filled dropdown for gender selection.  
+- **Dropdown Lists**:
+  - **`DropDownList`**: Provides a selection from predefined values.
+  - **`CountryDropDownList`**: Pre-filled dropdown with country options.
+  - **`GenderDropDownList`**: Pre-filled dropdown for gender selection.
 
-- **Buttons**:  
-  - **`Button`**: Triggers actions like form submission or resetting fields.  
-  - **`JavascriptButton`**: Executes JavaScript for enhanced interactivity.  
+- **Buttons**:
+  - **`Button`**: Displays a labeled form control.
+  - **`JavascriptButton`**: Executes JavaScript for enhanced interactivity.
 
-- **Additional Form Elements**:  
-  - **`CheckBox`**: Allows users to select or deselect an option.  
+- **Additional Form Elements**:
+  - **`CheckBox`**: Allows users to select or deselect an option.
 
-By utilizing these form components, developers can create interactive and user-friendly PDF forms for data collection. 🚀  
+Try the [exercises](EXERCISES_05.md).
