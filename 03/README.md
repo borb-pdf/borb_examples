@@ -178,38 +178,52 @@ PDF.write(what=d, where_to="output.pdf")
 
 ![Cherry blossom photo returned by the Unsplash search](img/snippet_03_04.png)
 
-## 3.3 Add an image generated in Python
+## 3.3 Generate an image with `OpenAIImage`
 
-Pass image bytes to `Image` if another tool produced the image. This example draws a bird locally with Pillow so you don't need an API key. The older borb `DallE` example used `dall-e-3`, which [OpenAI retired](https://developers.openai.com/api/docs/deprecations#past-deprecations). If you generate an image elsewhere, pass its PNG or JPEG bytes in place of `png.getvalue()`.
+Use `OpenAIImage` to generate an illustration from a text prompt and place it in a PDF. This element uses OpenAI's GPT Image API. It requires internet access and an [OpenAI API key](https://platform.openai.com/api-keys). Image generation incurs API charges.
+
+Install the current borb source with the `image` and `genai` extras; the released 3.0.9 wheel does not yet include `OpenAIImage`:
+
+```bash
+python -m pip install "borb[image,genai] @ git+https://github.com/borb-pdf/borb.git@8374a474315264dd5d0861275467597c076aaf5d"
+```
+
+The example reads `OPENAI_API_KEY` from your environment, or prompts for it without echoing the key. It places the generated image in a 100 × 100 point box on the page.
 
 ```python
 # snippet_03_05.ipynb
-from io import BytesIO
+import os
+from getpass import getpass
 
-from borb.pdf import Document, Image, Page, PDF, SingleColumnLayout
-from PIL import Image as PillowImage, ImageDraw
+from borb.pdf import Document, OpenAIImage, Page, PageLayout, PDF, SingleColumnLayout
 
-document = Document()
-page = Page()
-document.append_page(page)
-layout = SingleColumnLayout(page)
+# Set the API key without displaying it.
+if not os.environ.get("OPENAI_API_KEY"):
+    os.environ["OPENAI_API_KEY"] = getpass("OpenAI API key: ")
 
-picture = PillowImage.new("RGB", (160, 160), "#FAF4DA")
-draw = ImageDraw.Draw(picture)
-draw.ellipse((26, 34, 134, 142), fill="#F1C62F")
-draw.polygon([(115, 77), (150, 88), (115, 94)], fill="#E88632")
-draw.ellipse((96, 62, 108, 74), fill="#282525")
+# Create an empty document and page.
+d: Document = Document()
+p: Page = Page()
+d.append_page(p)
 
-png = BytesIO()
-picture.save(png, format="PNG")
-layout.append_layout_element(Image(bytes_path_pil_image_or_url=png.getvalue(), size=(100, 100)))
+# Add an image generated from a text prompt.
+l: PageLayout = SingleColumnLayout(p)
+l.append_layout_element(
+    OpenAIImage(
+        prompt="A rotund yellow bird enjoying life",
+        size=(100, 100),
+    )
+)
 
-PDF.write(what=document, where_to="output.pdf")
+# Write the PDF.
+PDF.write(what=d, where_to="output.pdf")
 ```
 
 <a href="https://colab.research.google.com/github/borb-pdf/borb_examples/blob/master/03/ipynb/snippet_03_05.ipynb" target="_parent"><img src="https://colab.research.google.com/assets/colab-badge.svg" alt="Open in Colab"/></a>
 
-![A yellow bird drawn in Python and embedded as PNG bytes](img/snippet_03_05.png)
+![Example of a generated yellow bird embedded on a PDF page](img/snippet_03_05.png)
+
+This preview is from an earlier image-generation run with the same prompt. The generated illustration will vary.
 
 ## 3.4 Add a barcode
 
@@ -503,4 +517,4 @@ PDF.write(what=d, where_to="output.pdf")
 
 ![Mathematical equation rendered in a PDF](img/snippet_03_13.png)
 
-Use an existing file or image bytes when you need reproducible output. Use a generated layout element when the barcode, chart, or equation should follow your data. [Try the exercises](EXERCISES_03.md).
+Use an existing file or image bytes when you need reproducible output. Use `OpenAIImage` to generate an illustration from a prompt, or a specialized element for barcodes, charts and equations. [Try the exercises](EXERCISES_03.md).
