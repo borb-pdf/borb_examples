@@ -6,18 +6,18 @@ Learn to create PDFs, work with existing documents, and extract their content wi
 
 ## Get started
 
-Create a virtual environment and install the version used in this book:
+Create a virtual environment and install the latest release of borb:
 
 ```bash
 python -m venv .venv
 source .venv/bin/activate
-python -m pip install 'borb==3.0.9'
+python -m pip install --upgrade borb
 ```
 
 On Windows PowerShell, activate the environment with `.\.venv\Scripts\Activate.ps1`. For the image and font chapters, install the optional dependencies:
 
 ```bash
-python -m pip install 'borb[image,text]==3.0.9'
+python -m pip install --upgrade 'borb[image,text]'
 ```
 
 Run the first example in [Hello World](01/README.md). You can copy a complete example into a Python file or open its notebook in Colab. Short fragments explain a step and are not separate scripts. Unless noted, examples write their output in the current directory. API, desktop-capture, and add-on examples list their extra requirements where they're introduced. The [borb repository](https://github.com/borb-pdf/borb#-license) explains the library's AGPL and commercial licensing.

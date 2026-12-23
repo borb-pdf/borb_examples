@@ -182,10 +182,10 @@ PDF.write(what=d, where_to="output.pdf")
 
 Use `OpenAIImage` to generate an illustration from a text prompt and place it in a PDF. This element uses OpenAI's GPT Image API. It requires internet access and an [OpenAI API key](https://platform.openai.com/api-keys). Image generation incurs API charges.
 
-Install the current borb source with the `image` and `genai` extras; the released 3.0.9 wheel does not yet include `OpenAIImage`:
+Install the latest borb release with the `image` and `genai` extras:
 
 ```bash
-python -m pip install "borb[image,genai] @ git+https://github.com/borb-pdf/borb.git@8374a474315264dd5d0861275467597c076aaf5d"
+python -m pip install --upgrade "borb[image,genai]"
 ```
 
 The example reads `OPENAI_API_KEY` from your environment, or prompts for it without echoing the key. It places the generated image in a 100 × 100 point box on the page.

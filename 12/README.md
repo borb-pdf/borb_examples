@@ -11,7 +11,7 @@ The examples that import an add-on require the corresponding wheel and any
 license required for it. The [borb website](https://borbpdf.com/)
 describes the products, and the [shop](https://borbpdf.com/shop.html) lists
 availability. The wheels are not included in this repository. Do not expect
-`pip install borb` or opening a notebook to install them.
+`pip install --upgrade borb` or opening a notebook to install them.
 
 If you already have a wheel, install it in the Python environment that runs the
 example, using the Python and core `borb` versions specified for that wheel.

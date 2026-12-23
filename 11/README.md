@@ -96,7 +96,7 @@ Only `Inventory` is printed.
 
 ## Filter text by color
 
-`ByFontColor` selects text whose color is close to the requested color. This is a color match, not a way to find annotation objects. Use a current checkout of borb for this example: the 3.0.9 PyPI wheel reads the stroke color of filled text, so it does not find the red line.
+`ByFontColor` selects text whose color is close to the requested color. This is a color match, not a way to find annotation objects. Use the latest borb release for this example.
 
 [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/borb-pdf/borb_examples/blob/master/11/ipynb/snippet_11_04.ipynb)
 

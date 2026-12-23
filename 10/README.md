@@ -4,7 +4,7 @@
 
 ## 10.0 Creating an invoice
 
-Start with a blank PDF and a single-column layout. Each step adds one part of the invoice. The steps that draw a logo need the image extra: `python -m pip install "borb[image]"`.
+Start with a blank PDF and a single-column layout. Each step adds one part of the invoice. The steps that draw a logo need the image extra: `python -m pip install --upgrade "borb[image]"`.
 
 ```python
 # snippet_10_01.ipynb
