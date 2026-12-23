@@ -312,11 +312,7 @@ Open the saved PDF in a viewer with form support and click the checkbox.
 
 Use radio buttons when the reader should select only one option. Give every button in the group the same `field_name`, but a different `option_value`. In this example, `value=True` selects Email initially.
 
-Like the checkbox example, a borderless table keeps each control next to its label. This example requires the current borb source rather than the released 3.0.9 wheel:
-
-```bash
-python -m pip install "borb @ git+https://github.com/borb-pdf/borb.git@fb0a6df5e3ab0ae3d3759240246279be0711db4b"
-```
+Like the checkbox example, a borderless table keeps each control next to its label.
 
 ```python
 # snippet_05_09.ipynb
